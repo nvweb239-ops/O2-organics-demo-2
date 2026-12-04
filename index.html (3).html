@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O2 ORGANICS — THE BEAUTY UNIVERSE | Luxury Beauty E-Commerce</title>
+  <meta name="description" content="O2 ORGANICS — THE BEAUTY UNIVERSE. Discover a world of thoughtful beauty essentials designed for your everyday rituals." />
+  <meta property="og:title" content="O2 ORGANICS — THE BEAUTY UNIVERSE" />
+  <meta property="og:description" content="A vibrant, futuristic, artistic beauty universe where beauty meets creativity, self-expression and modern luxury." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123C32'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23C6A66B' font-family='sans-serif' font-weight='700' font-size='28'%3EO2%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk, Manrope, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: '#123C32',
+            forest: '#1D5142',
+            sage: '#A8BDA5',
+            mint: '#F0F5EC',
+            gold: '#C6A66B',
+            charcoal: '#202823',
+            porcelain: '#F0F5EC',
+            cobalt: '#123C32',
+            tangerine: '#C6A66B',
+            butter: '#C6A66B',
+            ink: '#202823',
+            lavender: '#A8BDA5',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Manrope"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.75rem',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --emerald: #123C32;
+      --forest: #1D5142;
+      --sage: #A8BDA5;
+      --mint: #F0F5EC;
+      --gold: #C6A66B;
+      --charcoal: #202823;
+      --porcelain: #F0F5EC;
+      --cobalt: #123C32;
+      --tangerine: #C6A66B;
+      --butter: #C6A66B;
+      --ink: #202823;
+      --lavender: #A8BDA5;
+    }
+
+    html, body {
+      background-color: var(--mint);
+      color: var(--charcoal);
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--mint);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(18, 60, 50, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--emerald);
+    }
+
+    /* Hide scrollbar for carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Floating Navigation States */
+    .nav-floating {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 40px -12px rgba(18, 60, 50, 0.14);
+      border: 1px solid rgba(198, 166, 107, 0.35);
+    }
+
+    /* Kinetic & Editorial Utilities */
+    .editorial-stroke {
+      -webkit-text-stroke: 1.5px currentColor;
+      color: transparent;
+    }
+
+    .product-card-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .product-card:hover .product-card-img {
+      transform: scale(1.07);
+    }
+
+    /* Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Float Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 7.5s ease-in-out 1.5s infinite;
+    }
+
+    /* Welcome Curtain */
+    #welcome-screen {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    #welcome-screen.is-leaving {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Modal & Drawer Transitions */
+    .modal-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .animate-marquee, .animate-float-slow, .animate-float-delayed {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-porcelain text-ink selection:bg-cobalt selection:text-porcelain">
+
+  <!-- =========================================================
+       1. ANIMATED FULL-SCREEN WELCOME EXPERIENCE
+       (Shown once per session via sessionStorage)
+  ========================================================== -->
+  <div id="welcome-screen" class="fixed inset-0 z-[100] bg-emerald text-white flex flex-col justify-between p-6 sm:p-10 md:p-14 overflow-hidden" aria-label="O2 Organics Welcome Experience">
+    <!-- Decorative Animated Geometric Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div id="welcome-orb-cobalt" class="absolute -top-24 -right-24 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-forest/80 blur-3xl opacity-0 scale-50"></div>
+      <div id="welcome-orb-tangerine" class="absolute -bottom-24 -left-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-gold/40 blur-3xl opacity-0 scale-50"></div>
+      <div id="welcome-orb-butter" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-sage/20 blur-3xl opacity-0 scale-50"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="relative z-10 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+        <span class="font-display text-xs tracking-[0.28em] uppercase text-mint/75">Edition 01 — Digital Campaign</span>
+      </div>
+      <button id="skip-welcome-btn" type="button" class="text-xs sm:text-sm font-medium tracking-widest uppercase text-mint/80 hover:text-gold transition-colors px-4 py-2 rounded-full border border-gold/40 hover:border-gold">
+        Skip Intro
+      </button>
+    </div>
+
+    <!-- Center Brand Composition -->
+    <div class="relative z-10 flex flex-col items-center justify-center text-center my-auto py-8">
+      <!-- Expanding Minimal O2 Symbol -->
+      <div id="welcome-symbol-wrap" class="relative mb-6 sm:mb-8 flex items-center justify-center">
+        <div id="welcome-ring-outer" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-sage/35 flex items-center justify-center relative">
+          <div id="welcome-ring-cobalt" class="absolute inset-2 rounded-full border-2 border-gold/80"></div>
+          <div id="welcome-dot-tangerine" class="absolute -top-1.5 right-6 w-4 h-4 rounded-full bg-gold"></div>
+          <div id="welcome-dot-butter" class="absolute bottom-2 -left-1.5 w-3 h-3 rounded-full bg-sage"></div>
+          <span id="welcome-o2" class="font-display font-bold text-4xl sm:text-5xl tracking-tighter text-white">O<sub class="text-gold text-2xl sm:text-3xl">2</sub></span>
+        </div>
+      </div>
+
+      <!-- Kinetic Title -->
+      <div class="overflow-hidden">
+        <h1 id="welcome-brand" class="font-display font-bold text-4xl sm:text-6xl md:text-8xl tracking-tight leading-none text-white">
+          O2 ORGANICS
+        </h1>
+      </div>
+
+      <p id="welcome-sub" class="mt-4 sm:mt-6 font-serif italic text-xl sm:text-3xl md:text-4xl text-gold tracking-wide">
+        WELCOME TO THE BEAUTY UNIVERSE.
+      </p>
+
+      <!-- Enter CTA -->
+      <div id="welcome-cta-wrap" class="mt-8 sm:mt-10">
+        <button id="enter-experience-btn" type="button" class="group relative inline-flex items-center gap-4 bg-white text-emerald font-display font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-full hover:bg-gold hover:text-white transition-all duration-300 shadow-2xl border border-gold/40">
+          <span>ENTER EXPERIENCE</span>
+          <span class="w-7 h-7 rounded-full bg-emerald text-white group-hover:bg-white group-hover:text-emerald flex items-center justify-center transition-colors">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Caption -->
+    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-mint/60">
+      <span>Haircare &middot; Skincare &middot; Body Care</span>
+      <span>Interactive Luxury Beauty Experience</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. DISTINCTIVE FLOATING NAVIGATION
+  ========================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-3 sm:px-6 pt-3 sm:pt-5">
+    <nav id="nav-bar" class="max-w-[1440px] mx-auto rounded-full px-4 sm:px-7 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-500">
+      <!-- Left: Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-emerald text-white font-display font-bold text-xs flex items-center justify-center group-hover:bg-forest border border-gold/50 transition-colors">O2</span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-charcoal">O2 ORGANICS</span>
+      </a>
+
+      <!-- Center: Desktop Nav Links -->
+      <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal/85">
+        <li><a href="#story" class="hover:text-emerald transition-colors py-1">Discover</a></li>
+        <li><a href="#categories" onclick="filterCatalogAndScroll('Haircare')" class="hover:text-emerald transition-colors py-1">Hair</a></li>
+        <li><a href="#categories" onclick="filterCatalogAndScroll('Skincare')" class="hover:text-emerald transition-colors py-1">Skin</a></li>
+        <li><a href="#categories" onclick="filterCatalogAndScroll('Body Care')" class="hover:text-emerald transition-colors py-1">Body</a></li>
+        <li><a href="#journal" class="hover:text-emerald transition-colors py-1">The Journal</a></li>
+      </ul>
+
+      <!-- Right: Utility Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button onclick="openSearchModal()" aria-label="Search Products" class="p-2.5 rounded-full hover:bg-emerald/10 transition-colors text-charcoal">
+          <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+        <button onclick="openAccountModal()" aria-label="Customer Account" class="p-2.5 rounded-full hover:bg-emerald/10 transition-colors text-charcoal">
+          <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+        <button onclick="openAccountModal('wishlist')" aria-label="Wishlist" class="relative p-2.5 rounded-full hover:bg-emerald/10 transition-colors text-charcoal">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="wishlist-count-badge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-gold text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button onclick="openBagDrawer()" aria-label="Shopping Bag" class="relative flex items-center gap-2 bg-emerald text-white hover:bg-forest transition-colors rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium border border-gold/40">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bag-count-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <!-- Mobile Menu Trigger -->
+        <button id="mobile-menu-open-btn" onclick="openMobileMenu()" aria-label="Open Menu" class="lg:hidden p-2.5 rounded-full bg-white border border-sage/60 text-emerald ml-1">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-Screen Animated Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[90] bg-emerald text-white hidden flex-col justify-between p-6 overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-forest text-white border border-gold/60 font-display font-bold text-xs flex items-center justify-center">O2</span>
+        <span class="font-display font-bold text-lg tracking-tight">O2 ORGANICS</span>
+      </div>
+      <button onclick="closeMobileMenu()" aria-label="Close Menu" class="p-3 rounded-full border border-gold/40 hover:bg-white hover:text-emerald transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="my-8 space-y-5">
+      <p class="text-xs uppercase tracking-[0.25em] text-sage">Navigate The Universe</p>
+      <div class="flex flex-col space-y-3">
+        <a href="#story" onclick="closeMobileMenu()" class="font-display text-4xl sm:text-5xl font-bold hover:text-gold transition-colors">Discover</a>
+        <a href="#catalog" onclick="closeMobileMenu(); filterCatalogAndScroll('Haircare')" class="font-display text-4xl sm:text-5xl font-bold hover:text-gold transition-colors">Haircare</a>
+        <a href="#catalog" onclick="closeMobileMenu(); filterCatalogAndScroll('Skincare')" class="font-display text-4xl sm:text-5xl font-bold hover:text-sage transition-colors">Skincare</a>
+        <a href="#catalog" onclick="closeMobileMenu(); filterCatalogAndScroll('Body Care')" class="font-display text-4xl sm:text-5xl font-bold hover:text-gold transition-colors">Body Care</a>
+        <a href="#beauty-finder" onclick="closeMobileMenu()" class="font-display text-3xl sm:text-4xl font-medium text-mint/85 hover:text-gold transition-colors">Beauty Finder</a>
+        <a href="#ritual-builder" onclick="closeMobileMenu()" class="font-display text-3xl sm:text-4xl font-medium text-mint/85 hover:text-gold transition-colors">Ritual Builder</a>
+        <a href="#journal" onclick="closeMobileMenu()" class="font-display text-3xl sm:text-4xl font-medium text-mint/85 hover:text-gold transition-colors">The Journal</a>
+      </div>
+
+      <!-- Mobile Animated Category Preview Strip -->
+      <div class="pt-4 grid grid-cols-3 gap-3">
+        <button onclick="closeMobileMenu(); filterCatalogAndScroll('Haircare')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-forest/50 text-left border border-gold/25">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x500/123C32/F0F5EC?text=Haircare'" alt="Haircare Preview" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform" />
+          <span class="absolute bottom-2 left-2 text-[11px] font-display uppercase tracking-wider bg-emerald/80 text-white px-2 py-0.5 rounded-full">Hair</span>
+        </button>
+        <button onclick="closeMobileMenu(); filterCatalogAndScroll('Skincare')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-sage/30 text-left border border-gold/25">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x500/A8BDA5/202823?text=Skincare'" alt="Skincare Preview" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform" />
+          <span class="absolute bottom-2 left-2 text-[11px] font-display uppercase tracking-wider bg-emerald/80 text-white px-2 py-0.5 rounded-full">Skin</span>
+        </button>
+        <button onclick="closeMobileMenu(); filterCatalogAndScroll('Body Care')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-gold/30 text-left border border-gold/25">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x500/1D5142/F0F5EC?text=Body+Care'" alt="Body Care Preview" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform" />
+          <span class="absolute bottom-2 left-2 text-[11px] font-display uppercase tracking-wider bg-emerald/80 text-white px-2 py-0.5 rounded-full">Body</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-sage/20 flex items-center justify-between text-xs text-mint/70">
+      <button onclick="closeMobileMenu(); openTrackOrderModal()" class="underline underline-offset-4 hover:text-gold">Track Demo Order</button>
+      <span>O2 ORGANICS &copy; 2026</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN STOREFRONT CONTENT
+  ========================================================== -->
+  <main id="storefront-main">
+
+    <!-- =======================================================
+         3. IMMERSIVE ASYMMETRICAL HERO SECTION
+    ======================================================== -->
+    <section id="hero" class="relative min-h-screen pt-24 sm:pt-28 pb-16 px-4 sm:px-8 lg:px-12 overflow-hidden flex flex-col justify-between bg-mint">
+      <!-- Floating Artistic Geometric Accents -->
+      <div class="absolute top-20 right-[8%] w-40 h-40 sm:w-64 sm:h-64 rounded-full bg-sage/35 blur-2xl pointer-events-none animate-float-slow"></div>
+      <div class="absolute bottom-16 left-[5%] w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-float-delayed"></div>
+      <div class="hidden lg:block absolute top-36 right-16 w-14 h-14 rounded-2xl bg-gold rotate-12 pointer-events-none animate-float-slow opacity-85"></div>
+      <div class="hidden lg:block absolute bottom-32 right-[44%] w-9 h-9 rounded-full bg-emerald pointer-events-none animate-float-delayed"></div>
+
+      <div class="max-w-[1440px] mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto">
+        <!-- Left Asymmetrical Typography Column (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald/10 text-emerald border border-gold/40 text-xs font-display font-semibold tracking-[0.2em] uppercase hero-reveal">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>The Beauty Universe</span>
+          </div>
+
+          <h1 class="font-display font-bold text-[2.75rem] sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-tight text-charcoal hero-reveal">
+            BE YOUR OWN<br />
+            <span class="font-serif italic font-normal text-emerald">KIND OF</span><br />
+            BEAUTIFUL<span class="text-gold">.</span>
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-lg text-charcoal/75 leading-relaxed hero-reveal">
+            Discover a world of thoughtful beauty essentials designed for your everyday rituals. Where modern artistry, expressive color, and sensory self-care converge.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-2 hero-reveal">
+            <a href="#catalog" class="group inline-flex items-center gap-3 bg-emerald text-white font-display font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase px-7 py-4 rounded-full hover:bg-forest transition-all duration-300 shadow-lg shadow-emerald/25 border border-gold/30">
+              <span>EXPLORE THE UNIVERSE</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+            <a href="#story" class="inline-flex items-center gap-3 bg-white text-emerald border border-emerald/30 font-display font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase px-7 py-4 rounded-full hover:border-gold hover:text-forest transition-colors">
+              <span>DISCOVER O2</span>
+            </a>
+          </div>
+
+          <!-- Editorial Meta Strip -->
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.2em] text-charcoal/60 hero-reveal">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald"></span> Haircare</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sage border border-emerald/20"></span> Skincare</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span> Body Care</span>
+          </div>
+        </div>
+
+        <!-- Right Asymmetrical Editorial Photography Composition (5 cols) -->
+        <div class="lg:col-span-5 relative hero-reveal">
+          <div class="relative grid grid-cols-12 gap-3 sm:gap-4 items-end">
+            <!-- Primary Campaign Portrait -->
+            <div class="col-span-8 relative rounded-4xl overflow-hidden shadow-2xl aspect-[3/4] bg-sage/30 group border border-sage/40">
+              <img
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/600x800/A8BDA5/123C32?text=O2+Campaign'"
+                alt="O2 Organics Luxury Beauty Campaign"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-gold/30">
+                <p class="text-[10px] font-display uppercase tracking-[0.22em] text-emerald font-semibold">Campaign 01</p>
+                <p class="font-serif italic text-base sm:text-lg text-charcoal leading-tight mt-0.5">Sensory Rituals for Modern Beauty</p>
+              </div>
+            </div>
+
+            <!-- Secondary Floating Botanical Bottle Card -->
+            <div class="col-span-4 space-y-3 sm:space-y-4">
+              <div class="rounded-3xl bg-emerald p-4 text-white shadow-lg border border-gold/40">
+                <p class="font-display font-bold text-2xl sm:text-3xl leading-none text-gold">03</p>
+                <p class="text-[11px] uppercase tracking-wider mt-1 font-medium text-mint/90">Curated Worlds</p>
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-[3/4] shadow-xl bg-sage/25 border border-sage/40">
+                <img
+                  src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=85"
+                  onerror="this.src='https://placehold.co/400x550/123C32/F0F5EC?text=O2+Serum'"
+                  alt="O2 Organics Botanical Bottle"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="max-w-[1440px] mx-auto w-full pt-10 flex items-center justify-between text-xs uppercase tracking-[0.22em] text-charcoal/55">
+        <a href="#story" class="inline-flex items-center gap-3 hover:text-emerald transition-colors">
+          <span class="w-8 h-8 rounded-full border border-emerald/30 flex items-center justify-center">
+            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+          </span>
+          <span>Scroll to Enter Story</span>
+        </a>
+        <span class="hidden sm:inline">Preview Experience &middot; Demo Catalog</span>
+      </div>
+    </section>
+
+    <!-- Kinetic Brand Ticker -->
+    <div class="bg-emerald text-white py-3.5 overflow-hidden border-y border-gold/30">
+      <div class="animate-marquee flex items-center gap-10 font-display text-xs sm:text-sm uppercase tracking-[0.25em]">
+        <span>O2 ORGANICS &mdash; THE BEAUTY UNIVERSE</span>
+        <span class="text-gold">&bull;</span>
+        <span>BE YOUR OWN KIND OF BEAUTIFUL</span>
+        <span class="text-sage">&bull;</span>
+        <span>HAIRCARE &middot; SKINCARE &middot; BODY CARE</span>
+        <span class="text-gold">&bull;</span>
+        <span>DESIGNED FOR EVERYDAY RITUALS</span>
+        <span class="text-sage">&bull;</span>
+        <span>O2 ORGANICS &mdash; THE BEAUTY UNIVERSE</span>
+        <span class="text-gold">&bull;</span>
+        <span>BE YOUR OWN KIND OF BEAUTIFUL</span>
+        <span class="text-sage">&bull;</span>
+        <span>HAIRCARE &middot; SKINCARE &middot; BODY CARE</span>
+        <span class="text-gold">&bull;</span>
+        <span>DESIGNED FOR EVERYDAY RITUALS</span>
+        <span class="text-sage">&bull;</span>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         4. SCROLL-DRIVEN BRAND STORY
+         (Horizontal on Desktop via GSAP, Vertical on Mobile)
+    ======================================================== -->
+    <section id="story" class="relative overflow-hidden bg-mint">
+      <div id="story-track" class="flex flex-col lg:flex-row lg:w-[300vw]">
+
+        <!-- CHAPTER 01: Mint Cream & Deep Emerald -->
+        <article class="story-panel w-full lg:w-screen min-h-[85vh] lg:min-h-screen bg-mint text-charcoal flex items-center px-5 sm:px-10 lg:px-16 py-16 lg:py-20 relative overflow-hidden">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-sage/30 blur-3xl pointer-events-none"></div>
+          <div class="max-w-[1380px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-3">
+                <span class="font-display font-bold text-emerald text-sm tracking-[0.25em]">CHAPTER 01</span>
+                <span class="h-[1px] w-12 bg-gold"></span>
+              </div>
+              <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
+                BEAUTY BEGINS<br />
+                <span class="font-serif italic font-normal text-emerald">WITH YOU.</span>
+              </h2>
+              <p class="text-base sm:text-lg text-charcoal/75 max-w-lg leading-relaxed">
+                Before any bottle is opened, beauty starts with self-expression. O2 Organics celebrates individuality—crafting vibrant, tactile essentials that turn daily routines into moments of creative joy.
+              </p>
+              <div class="flex items-center gap-3 pt-2">
+                <span class="px-4 py-1.5 rounded-full bg-emerald text-white text-xs font-display uppercase tracking-widest">Self-Expression</span>
+                <span class="px-4 py-1.5 rounded-full border border-emerald/25 text-xs font-display uppercase tracking-widest">Modern Luxury</span>
+              </div>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="relative rounded-4xl overflow-hidden aspect-[4/3] shadow-2xl border-4 border-sage/40">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/800x600/123C32/F0F5EC?text=Chapter+01'" alt="Beauty Begins With You" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHAPTER 02: Sage Green & Dark Charcoal -->
+        <article class="story-panel w-full lg:w-screen min-h-[85vh] lg:min-h-screen bg-sage/45 text-charcoal flex items-center px-5 sm:px-10 lg:px-16 py-16 lg:py-20 relative overflow-hidden">
+          <div class="absolute top-12 right-12 font-display font-bold text-[10rem] leading-none text-emerald/10 pointer-events-none select-none hidden lg:block">02</div>
+          <div class="max-w-[1380px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1">
+              <div class="relative rounded-4xl overflow-hidden aspect-[4/3] shadow-2xl border-4 border-white/60">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/800x600/1D5142/F0F5EC?text=Chapter+02'" alt="Explore Your Ritual" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <div class="inline-flex items-center gap-3">
+                <span class="font-display font-bold text-emerald text-sm tracking-[0.25em]">CHAPTER 02</span>
+                <span class="h-[1px] w-12 bg-emerald"></span>
+              </div>
+              <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
+                EXPLORE YOUR<br />
+                <span class="font-serif italic font-normal text-forest">RITUAL.</span>
+              </h2>
+              <p class="text-base sm:text-lg text-charcoal/80 max-w-lg leading-relaxed">
+                From morning botanical refreshes to unhurried evening wind-downs, every texture and silhouette is thoughtfully composed to elevate your personal rhythm.
+              </p>
+              <a href="#ritual-builder" class="inline-flex items-center gap-2.5 bg-emerald text-white px-6 py-3.5 rounded-full font-display text-xs uppercase tracking-[0.2em] hover:bg-forest transition-colors border border-gold/40">
+                <span>Build Your Ritual</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHAPTER 03: Deep Emerald Green & Champagne Gold -->
+        <article class="story-panel w-full lg:w-screen min-h-[85vh] lg:min-h-screen bg-emerald text-white flex items-center px-5 sm:px-10 lg:px-16 py-16 lg:py-20 relative overflow-hidden">
+          <div class="absolute -left-24 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none"></div>
+          <div class="max-w-[1380px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-3">
+                <span class="font-display font-bold text-gold text-sm tracking-[0.25em]">CHAPTER 03</span>
+                <span class="h-[1px] w-12 bg-gold"></span>
+              </div>
+              <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
+                DISCOVER<br />
+                <span class="font-serif italic font-normal text-sage">YOUR O2.</span>
+              </h2>
+              <p class="text-base sm:text-lg text-mint/80 max-w-lg leading-relaxed">
+                Step into a universe where haircare, skincare, and body care live in artistic harmony. Curated for those who see beauty as a canvas.
+              </p>
+              <a href="#beauty-finder" class="inline-flex items-center gap-2.5 bg-gold text-white px-6 py-3.5 rounded-full font-display text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-emerald transition-colors">
+                <span>Launch Beauty Finder</span>
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </a>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="relative rounded-4xl overflow-hidden aspect-[4/3] shadow-2xl border border-gold/35">
+                <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/800x600/1D5142/C6A66B?text=Chapter+03'" alt="Discover Your O2" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. INTERACTIVE CATEGORY UNIVERSE (3 Distinct Worlds)
+    ======================================================== -->
+    <section id="categories" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.28em] text-emerald font-semibold mb-3">Interactive Category Universe</p>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[0.98] text-charcoal">
+              THREE WORLDS.<br /><span class="font-serif italic font-normal text-forest">ENDLESS RITUALS.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm sm:text-base text-charcoal/70">
+            Each category inhabits its own sensory atmosphere. Select a world to filter the O2 Organics catalog.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- WORLD 01: HAIRCARE (Deep Emerald Green & Champagne Gold) -->
+          <div class="rounded-4xl bg-emerald text-white p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden relative shadow-xl border border-gold/25">
+            <div class="lg:col-span-5 space-y-5 relative z-10">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-gold text-xs font-display uppercase tracking-[0.22em]">World 01</span>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">HAIRCARE</h3>
+              <p class="text-mint/85 text-sm sm:text-base leading-relaxed">
+                Sculptural shine, weightless movement, and restorative botanical rituals crafted for luminous hair.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs text-mint/90">
+                <span class="px-3 py-1 rounded-full border border-sage/35">Botanical Cleansers</span>
+                <span class="px-3 py-1 rounded-full border border-sage/35">Gloss Elixirs</span>
+                <span class="px-3 py-1 rounded-full border border-sage/35">Velvet Masks</span>
+              </div>
+              <button onclick="filterCatalogAndScroll('Haircare')" class="mt-2 inline-flex items-center gap-3 bg-white text-emerald font-display font-semibold text-xs uppercase tracking-[0.2em] px-7 py-4 rounded-full hover:bg-gold hover:text-white transition-colors">
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-forest/40">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/F0F5EC/123C32?text=Haircare'" alt="O2 Haircare Campaign" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-forest/40 translate-y-4 sm:translate-y-6">
+                <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/F0F5EC/123C32?text=Hair+Elixir'" alt="Haircare Bottle" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+            </div>
+          </div>
+
+          <!-- WORLD 02: SKINCARE (Sage Green & Mint Cream) -->
+          <div class="rounded-4xl bg-sage/35 text-charcoal p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden relative shadow-xl border border-sage/50">
+            <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-2 gap-4">
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-white/60">
+                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/202823/A8BDA5?text=Skincare'" alt="O2 Skincare Serene" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-white/60 translate-y-4 sm:translate-y-6">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/202823/A8BDA5?text=Serum'" alt="Skincare Serum" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+            </div>
+            <div class="lg:col-span-5 order-1 lg:order-2 space-y-5 relative z-10">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-emerald/15 text-emerald text-xs font-display uppercase tracking-[0.22em]">World 02</span>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">SKINCARE</h3>
+              <p class="text-charcoal/75 text-sm sm:text-base leading-relaxed">
+                Serene minimalism meets cloud-soft hydration. Thoughtful daily essentials designed to leave skin feeling supple and luminous.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs text-charcoal/80">
+                <span class="px-3 py-1 rounded-full border border-emerald/25">Dewy Serums</span>
+                <span class="px-3 py-1 rounded-full border border-emerald/25">Cloud Cleansers</span>
+                <span class="px-3 py-1 rounded-full border border-emerald/25">Barrier Creams</span>
+              </div>
+              <button onclick="filterCatalogAndScroll('Skincare')" class="mt-2 inline-flex items-center gap-3 bg-emerald text-white font-display font-semibold text-xs uppercase tracking-[0.2em] px-7 py-4 rounded-full hover:bg-forest transition-colors border border-gold/30">
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- WORLD 03: BODY CARE (Forest Green & Champagne Gold) -->
+          <div class="rounded-4xl bg-forest text-white p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden relative shadow-xl border border-gold/25">
+            <div class="lg:col-span-5 space-y-5 relative z-10">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-gold text-white text-xs font-display uppercase tracking-[0.22em]">World 03</span>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">BODY CARE</h3>
+              <p class="text-mint/85 text-sm sm:text-base leading-relaxed">
+                Sun-lit warmth and vibrant self-care. Whipped textures, aromatic polishes, and silky body oils for an elevated daily sanctuary.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs text-mint/90">
+                <span class="px-3 py-1 rounded-full border border-sage/35">Body Oils</span>
+                <span class="px-3 py-1 rounded-full border border-sage/35">Whipped Butters</span>
+                <span class="px-3 py-1 rounded-full border border-sage/35">Botanical Washes</span>
+              </div>
+              <button onclick="filterCatalogAndScroll('Body Care')" class="mt-2 inline-flex items-center gap-3 bg-gold text-white font-display font-semibold text-xs uppercase tracking-[0.2em] px-7 py-4 rounded-full hover:bg-white hover:text-emerald transition-colors">
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-emerald/40">
+                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/1D5142/F0F5EC?text=Body+Care'" alt="O2 Body Care" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-emerald/40 translate-y-4 sm:translate-y-6">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://placehold.co/500x625/1D5142/F0F5EC?text=Body+Ritual'" alt="Body Care Ritual" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. INTERACTIVE PRODUCT SHOWCASE & FULL CATALOG
+    ======================================================== -->
+    <section id="catalog" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-mint border-t border-sage/35">
+      <div class="max-w-[1440px] mx-auto">
+        <!-- Header & Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="font-display text-xs uppercase tracking-[0.25em] text-cobalt font-semibold">The Collection</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-ink/5 text-ink/60 text-[10px] font-semibold uppercase tracking-wider">Demo Placeholder Catalog</span>
+            </div>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
+              CURATED <span class="font-serif italic font-normal text-tangerine">ESSENTIALS</span>
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills & Sort -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="catalog-filter-tabs" class="flex flex-wrap items-center gap-2">
+              <button onclick="setCatalogFilter('All')" data-filter="All" class="catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink text-porcelain transition-colors">All</button>
+              <button onclick="setCatalogFilter('Haircare')" data-filter="Haircare" class="catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink/5 text-ink hover:bg-cobalt hover:text-porcelain transition-colors">Haircare</button>
+              <button onclick="setCatalogFilter('Skincare')" data-filter="Skincare" class="catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink/5 text-ink hover:bg-lavender hover:text-ink transition-colors">Skincare</button>
+              <button onclick="setCatalogFilter('Body Care')" data-filter="Body Care" class="catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink/5 text-ink hover:bg-butter hover:text-ink transition-colors">Body Care</button>
+            </div>
+
+            <select id="catalog-sort" onchange="renderCatalog()" aria-label="Sort products" class="px-4 py-2 rounded-full text-xs font-medium bg-porcelain border border-ink/20 focus:outline-none focus:border-cobalt">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Savings</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid (Asymmetric Editorial Feel) -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Dynamically rendered by JS -->
+        </div>
+
+        <!-- Recently Viewed Products Strip (appears once user views a product) -->
+        <div id="recently-viewed-section" class="hidden mt-20 pt-12 border-t border-ink/10">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Recently Viewed</h3>
+            <span class="text-xs uppercase tracking-widest text-ink/50">Your Session History</span>
+          </div>
+          <div id="recently-viewed-grid" class="flex gap-5 overflow-x-auto no-scrollbar pb-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         7. BEAUTY DISCOVERY EXPERIENCE (Interactive 4-Step Finder)
+    ======================================================== -->
+    <section id="beauty-finder" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-emerald text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-forest/60 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-[1140px] mx-auto relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-gold border border-gold/30 text-xs font-display uppercase tracking-[0.24em] mb-4">Interactive Beauty Finder</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02]">
+            LET'S DISCOVER YOUR <span class="font-serif italic font-normal text-sage">BEAUTY WORLD.</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-mint/80">
+            Answer three quick cosmetic preference questions to explore matching demo essentials from the O2 Organics catalog.
+          </p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="max-w-md mx-auto mb-10 flex items-center gap-2">
+          <div id="finder-prog-1" class="h-1.5 flex-1 rounded-full bg-gold transition-all"></div>
+          <div id="finder-prog-2" class="h-1.5 flex-1 rounded-full bg-white/20 transition-all"></div>
+          <div id="finder-prog-3" class="h-1.5 flex-1 rounded-full bg-white/20 transition-all"></div>
+          <div id="finder-prog-4" class="h-1.5 flex-1 rounded-full bg-white/20 transition-all"></div>
+        </div>
+
+        <!-- Dynamic Finder Stage -->
+        <div id="finder-stage" class="bg-forest/55 backdrop-blur-md border border-gold/25 rounded-4xl p-6 sm:p-10 min-h-[340px] flex flex-col justify-center">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         8. INTERACTIVE INGREDIENT UNIVERSE (Digital Laboratory)
+    ======================================================== -->
+    <section id="ingredients" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="font-display text-xs uppercase tracking-[0.25em] text-emerald font-semibold">Digital Laboratory</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-charcoal text-[10px] font-semibold uppercase tracking-wider">Placeholder — Awaiting Verified INCI Data</span>
+            </div>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none text-charcoal">
+              BEHIND EVERY <span class="font-serif italic font-normal text-emerald">BEAUTY RITUAL.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-charcoal/70">
+            Select a botanical specimen below to inspect its placeholder profile and discover linked essentials. No medical or unverified scientific claims are made.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Specimen Selector List -->
+          <div id="ingredient-list" class="lg:col-span-5 space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Active Specimen Laboratory Panel -->
+          <div id="ingredient-detail-panel" class="lg:col-span-7 bg-forest text-white rounded-4xl p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-gold/25">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         9. BEAUTY RITUAL BUILDER
+    ======================================================== -->
+    <section id="ritual-builder" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-sage/30 border-y border-sage/50">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.25em] text-cobalt font-semibold mb-2">Interactive Routine Studio</p>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-tight leading-none">
+              BUILD YOUR <span class="font-serif italic font-normal">DAILY RITUAL.</span>
+            </h2>
+          </div>
+          <!-- Routine Type Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setRitualCategory('Haircare')" data-ritual-cat="Haircare" class="ritual-cat-btn px-5 py-2.5 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-cobalt text-porcelain transition-colors">Haircare Routine</button>
+            <button onclick="setRitualCategory('Skincare')" data-ritual-cat="Skincare" class="ritual-cat-btn px-5 py-2.5 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-porcelain text-ink border border-ink/15 hover:border-cobalt transition-colors">Skincare Routine</button>
+            <button onclick="setRitualCategory('Body Care')" data-ritual-cat="Body Care" class="ritual-cat-btn px-5 py-2.5 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-porcelain text-ink border border-ink/15 hover:border-cobalt transition-colors">Body Care Routine</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Selectable Products -->
+          <div id="ritual-products-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Sticky Routine Summary Card -->
+          <div class="lg:col-span-4 bg-white rounded-4xl p-6 sm:p-8 shadow-xl border border-sage/50 lg:sticky lg:top-28">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-xl text-charcoal">Your Custom Routine</h3>
+              <span id="ritual-count-pill" class="px-3 py-1 rounded-full bg-gold/25 text-emerald text-xs font-bold">0 Selected</span>
+            </div>
+            <div id="ritual-selected-list" class="space-y-3 min-h-[120px] mb-6 text-sm text-charcoal/60">
+              <p class="py-8 text-center">Select products on the left to compose your ritual.</p>
+            </div>
+            <div class="border-t border-sage/40 pt-4 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-charcoal/70">Combined Total (Demo)</span>
+                <span id="ritual-total-price" class="font-display font-bold text-2xl text-emerald">₹0</span>
+              </div>
+              <button id="add-ritual-to-bag-btn" onclick="addRitualToBag()" disabled class="w-full py-4 rounded-full bg-emerald text-white font-display font-semibold text-xs uppercase tracking-[0.2em] hover:bg-forest disabled:opacity-40 disabled:cursor-not-allowed transition-colors border border-gold/30">
+                Add Complete Routine to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         10. FULL-SCREEN CAMPAIGN STORYTELLING
+    ======================================================== -->
+    <section id="campaign" class="relative min-h-[90vh] bg-emerald text-white flex items-center overflow-hidden py-20 px-4 sm:px-8 lg:px-12">
+      <img
+        src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=85"
+        onerror="this.src='https://placehold.co/1600x900/123C32/F0F5EC?text=O2+Editorial+Campaign'"
+        alt="Make Every Moment Yours Campaign"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-emerald via-emerald/70 to-transparent"></div>
+
+      <div class="max-w-[1440px] mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-gold text-white text-xs font-display uppercase tracking-[0.25em]">Editorial Campaign &mdash; Issue 01</span>
+          <h2 class="font-display font-bold text-5xl sm:text-7xl lg:text-[6.2rem] leading-[0.92] tracking-tight">
+            MAKE EVERY<br />
+            <span class="font-serif italic font-normal text-gold">MOMENT</span><br />
+            YOURS<span class="text-gold">.</span>
+          </h2>
+          <p class="max-w-xl text-base sm:text-lg text-mint/85 leading-relaxed">
+            An ode to unhurried mornings, bold silhouettes, and tactile beauty rituals that belong entirely to you.
+          </p>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <a href="#gifts" class="inline-flex items-center gap-3 bg-white text-emerald font-display font-semibold text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-full hover:bg-gold hover:text-white transition-colors">
+            <span>Explore Gifting</span>
+            <i data-lucide="gift" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         11. THE O2 JOURNAL
+    ======================================================== -->
+    <section id="journal" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-mint">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="font-display text-xs uppercase tracking-[0.25em] text-cobalt font-semibold">Editorial</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-ink/5 text-ink/60 text-[10px] font-semibold uppercase tracking-wider">Placeholder Articles</span>
+            </div>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
+              THE O2 <span class="font-serif italic font-normal">JOURNAL</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-ink/70">
+            Guides, rituals, ingredient perspectives, and beauty inspiration. Clearly marked as placeholder editorial content until genuine brand stories are published.
+          </p>
+        </div>
+
+        <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         12. CUSTOMER EXPERIENCES (Authentic — Zero Fabricated Reviews)
+    ======================================================== -->
+    <section id="reviews" class="py-20 sm:py-24 px-4 sm:px-8 lg:px-12 bg-white border-t border-sage/35">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.25em] text-cobalt font-semibold mb-2">Authentic Community Voices</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight">CUSTOMER EXPERIENCES</h2>
+          </div>
+          <button onclick="openReviewModal()" class="inline-flex items-center gap-2.5 bg-ink text-porcelain font-display text-xs uppercase tracking-[0.2em] px-6 py-3.5 rounded-full hover:bg-cobalt transition-colors self-start md:self-auto">
+            <i data-lucide="pen-line" class="w-4 h-4"></i>
+            <span>Submit Preview Review</span>
+          </button>
+        </div>
+
+        <div id="reviews-container">
+          <!-- Rendered by JS: Authentic empty state by default, or Admin-approved unverified preview reviews -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         13. PREMIUM GIFT EXPERIENCE
+    ======================================================== -->
+    <section id="gifts" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-sage/25 border-t border-sage/40">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold text-white text-xs font-display uppercase tracking-[0.22em] mb-4">Gifting Atelier &middot; Demo Placeholder</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none text-charcoal">
+            BEAUTY IS BETTER <span class="font-serif italic font-normal text-emerald">WHEN SHARED.</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/75">
+            Discover curated self-care gifts, everyday beauty essentials, and sculptural gift collections.
+          </p>
+        </div>
+
+        <div id="gifts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       17. UNIQUE ARTISTIC CLOSING FOOTER
+       (Zero Admin Links Exposed)
+  ========================================================== -->
+  <footer class="bg-emerald text-white pt-20 pb-10 px-4 sm:px-8 lg:px-12 relative overflow-hidden">
+    <!-- Animated Geometric Composition -->
+    <div class="absolute -top-24 right-10 w-72 h-72 rounded-full bg-forest/70 blur-3xl pointer-events-none animate-float-slow"></div>
+    <div class="absolute bottom-10 -left-16 w-64 h-64 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-float-delayed"></div>
+
+    <div class="max-w-[1440px] mx-auto relative z-10">
+      <!-- Closing Brand Statement -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 border-b border-gold/25">
+        <div class="space-y-4">
+          <p class="font-serif italic text-2xl sm:text-4xl text-gold">THIS IS YOUR BEAUTY UNIVERSE.</p>
+          <h2 class="font-display font-bold text-5xl sm:text-7xl lg:text-[7.5rem] leading-[0.88] tracking-tighter text-white">
+            O2 ORGANICS
+          </h2>
+        </div>
+
+        <!-- Demo Newsletter -->
+        <form onsubmit="handleNewsletter(event)" class="w-full max-w-md space-y-3">
+          <label for="newsletter-email" class="block text-xs font-display uppercase tracking-[0.22em] text-mint/80">Join The Universe (Demo Preview)</label>
+          <div class="flex items-center gap-2 bg-forest/70 p-1.5 rounded-full border border-gold/40 focus-within:border-gold">
+            <input id="newsletter-email" type="email" required placeholder="Enter your email" class="w-full bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-mint/55 focus:outline-none" />
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-gold text-white font-display text-xs uppercase tracking-widest hover:bg-white hover:text-emerald transition-colors shrink-0">Join</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer Links Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 text-sm">
+        <div class="space-y-3">
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-gold">Shop</p>
+          <ul class="space-y-2 text-mint/85">
+            <li><button onclick="filterCatalogAndScroll('Haircare')" class="hover:text-gold transition-colors">Haircare</button></li>
+            <li><button onclick="filterCatalogAndScroll('Skincare')" class="hover:text-gold transition-colors">Skincare</button></li>
+            <li><button onclick="filterCatalogAndScroll('Body Care')" class="hover:text-gold transition-colors">Body Care</button></li>
+            <li><a href="#gifts" class="hover:text-gold transition-colors">Gift Collections</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-gold">Experience</p>
+          <ul class="space-y-2 text-mint/85">
+            <li><a href="#beauty-finder" class="hover:text-gold transition-colors">Beauty Finder</a></li>
+            <li><a href="#ritual-builder" class="hover:text-gold transition-colors">Ritual Builder</a></li>
+            <li><a href="#ingredients" class="hover:text-gold transition-colors">Ingredient Lab</a></li>
+            <li><a href="#journal" class="hover:text-gold transition-colors">The O2 Journal</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-gold">Support</p>
+          <ul class="space-y-2 text-mint/85">
+            <li><button onclick="openTrackOrderModal()" class="hover:text-gold transition-colors">Track Demo Order</button></li>
+            <li><button onclick="openAccountModal()" class="hover:text-gold transition-colors">My Account</button></li>
+            <li><a href="#reviews" class="hover:text-gold transition-colors">Customer Experiences</a></li>
+            <li><button onclick="showToast('Support concierge is in demo preview mode.')" class="hover:text-gold transition-colors">Contact Concierge</button></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-gold">Social & Legal</p>
+          <ul class="space-y-2 text-mint/85">
+            <li><a href="#hero" class="hover:text-gold transition-colors">Instagram</a></li>
+            <li><a href="#hero" class="hover:text-gold transition-colors">Pinterest</a></li>
+            <li><button onclick="showToast('Privacy Policy placeholder — ready for legal copy.')" class="hover:text-gold transition-colors">Privacy Policy</button></li>
+            <li><button onclick="showToast('Terms of Service placeholder — ready for legal copy.')" class="hover:text-gold transition-colors">Terms of Service</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 border-t border-sage/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mint/60">
+        <p>&copy; 2026 O2 ORGANICS. All rights reserved. Interactive E-Commerce Preview.</p>
+        <p>Demo Storefront &middot; No Real Payments Processed</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE OVERLAYS, MODALS & DRAWERS
+  ========================================================== -->
+
+  <!-- 1. PREDICTIVE SEARCH MODAL -->
+  <div id="search-modal" class="fixed inset-0 z-[80] bg-ink/70 backdrop-blur-md hidden items-start justify-center p-4 sm:p-8 pt-16 sm:pt-24">
+    <div class="bg-porcelain text-ink w-full max-w-2xl rounded-4xl p-6 sm:p-8 shadow-2xl border border-ink/10">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-ink/10">
+        <div class="flex items-center gap-3 flex-1">
+          <i data-lucide="search" class="w-5 h-5 text-cobalt"></i>
+          <input id="predictive-search-input" type="text" oninput="handlePredictiveSearch(this.value)" placeholder="Search haircare, serums, body oils..." class="w-full bg-transparent text-base sm:text-lg focus:outline-none" />
+        </div>
+        <button onclick="closeModal('search-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="search-results" class="mt-5 max-h-[55vh] overflow-y-auto space-y-3">
+        <p class="text-xs uppercase tracking-widest text-ink/50">Start typing to search the demo catalog...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="bag-drawer-backdrop" class="fixed inset-0 z-[80] bg-ink/60 backdrop-blur-sm hidden justify-end">
+    <div class="bg-porcelain text-ink w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-6 border-b border-ink/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl">Shopping Bag</h3>
+          <p class="text-[11px] uppercase tracking-wider text-ink/50">Demo Cart &middot; Prices in INR (₹)</p>
+        </div>
+        <button onclick="closeBagDrawer()" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="bag-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="p-6 border-t border-ink/10 bg-porcelain space-y-4">
+        <!-- Promo Code -->
+        <form onsubmit="applyPromoCode(event)" class="flex gap-2">
+          <input id="promo-code-input" type="text" placeholder="Promo code (Try UNIVERSE10)" class="flex-1 px-4 py-2.5 rounded-full border border-ink/20 text-xs bg-white focus:outline-none focus:border-cobalt uppercase" />
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-porcelain text-xs font-display uppercase tracking-wider hover:bg-cobalt transition-colors">Apply</button>
+        </form>
+        <div id="promo-status" class="text-xs text-cobalt hidden"></div>
+
+        <!-- Totals -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-ink/70"><span>Subtotal</span><span id="bag-subtotal">₹0</span></div>
+          <div id="bag-discount-row" class="hidden justify-between text-cobalt font-medium"><span>Discount</span><span id="bag-discount">-₹0</span></div>
+          <div class="flex justify-between font-display font-bold text-lg pt-2 border-t border-ink/10"><span>Total</span><span id="bag-total">₹0</span></div>
+        </div>
+
+        <button id="proceed-checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-4 rounded-full bg-cobalt text-porcelain font-display font-semibold text-xs uppercase tracking-[0.2em] hover:bg-ink disabled:opacity-40 transition-colors">
+          Proceed to Demo Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUICK VIEW / PRODUCT DETAIL PAGE (PDP) OVERLAY -->
+  <div id="pdp-modal" class="fixed inset-0 z-[85] bg-ink/75 backdrop-blur-md hidden items-center justify-center p-0 sm:p-6 overflow-y-auto">
+    <div id="pdp-content" class="bg-porcelain text-ink w-full max-w-5xl sm:rounded-4xl overflow-hidden shadow-2xl my-auto max-h-screen sm:max-h-[92vh] overflow-y-auto relative">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- 4. JOURNAL ARTICLE READER OVERLAY -->
+  <div id="article-modal" class="fixed inset-0 z-[85] bg-ink/75 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8 overflow-y-auto">
+    <div id="article-content" class="bg-porcelain text-ink w-full max-w-3xl rounded-4xl overflow-hidden shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- 5. DEMO CHECKOUT & ORDER CONFIRMATION MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-[88] bg-ink/75 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="checkout-content" class="bg-porcelain text-ink w-full max-w-2xl rounded-4xl p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- 6. ORDER TRACKING MODAL -->
+  <div id="track-order-modal" class="fixed inset-0 z-[85] bg-ink/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-porcelain text-ink w-full max-w-lg rounded-4xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-2xl">Track Demo Order</h3>
+        <button onclick="closeModal('track-order-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-ink/60 mb-5">Enter a Demo Order ID generated during your preview checkout (e.g. O2-XXXX).</p>
+      <form onsubmit="handleTrackOrder(event)" class="flex gap-2 mb-5">
+        <input id="track-order-input" type="text" required placeholder="O2-1042" class="flex-1 px-4 py-3 rounded-full border border-ink/20 text-sm bg-white focus:outline-none focus:border-cobalt uppercase" />
+        <button type="submit" class="px-6 py-3 rounded-full bg-cobalt text-porcelain text-xs font-display uppercase tracking-wider hover:bg-ink transition-colors">Track</button>
+      </form>
+      <div id="track-order-result" class="text-sm"></div>
+    </div>
+  </div>
+
+  <!-- 7. SUBMIT PREVIEW REVIEW MODAL -->
+  <div id="review-modal" class="fixed inset-0 z-[85] bg-ink/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-porcelain text-ink w-full max-w-lg rounded-4xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-2xl">Submit Preview Review</h3>
+        <button onclick="closeModal('review-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-ink/65 mb-5 bg-butter/50 p-3 rounded-2xl">
+        Submissions are routed to the hidden Admin Dashboard moderation queue and clearly labeled as unverified demo previews.
+      </p>
+      <form onsubmit="handleReviewSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Name</label>
+          <input id="rev-name" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Product</label>
+          <select id="rev-product" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Rating (1–5)</label>
+          <select id="rev-rating" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm">
+            <option value="5">5 — Exceptional</option>
+            <option value="4">4 — Very Good</option>
+            <option value="3">3 — Good</option>
+            <option value="2">2 — Fair</option>
+            <option value="1">1 — Needs Improvement</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Experience</label>
+          <textarea id="rev-text" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-cobalt text-porcelain font-display text-xs uppercase tracking-[0.2em] hover:bg-ink transition-colors">Send to Moderation Queue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. CUSTOMER ACCOUNT MODAL -->
+  <div id="account-modal" class="fixed inset-0 z-[85] bg-ink/75 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="account-content" class="bg-porcelain text-ink w-full max-w-3xl rounded-4xl p-6 sm:p-8 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       16. SEPARATE HIDDEN ADMIN DASHBOARD
+       (Accessible ONLY via #admin or Ctrl+Shift+A / Cmd+Shift+A)
+  ========================================================== -->
+  <div id="admin-dashboard" class="fixed inset-0 z-[120] bg-mint text-charcoal hidden overflow-y-auto">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+      <!-- Admin Sidebar -->
+      <aside class="w-full lg:w-64 bg-emerald text-white border-b lg:border-b-0 lg:border-r border-gold/25 p-5 flex flex-col justify-between shrink-0">
+        <div>
+          <div class="flex items-center justify-between lg:block mb-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-forest border border-gold/60 text-gold font-display font-bold text-xs flex items-center justify-center">O2</span>
+              <div>
+                <p class="font-display font-bold text-sm tracking-wide">O2 ADMIN</p>
+                <p class="text-[10px] text-gold uppercase tracking-widest">Demo Preview Only</p>
+              </div>
+            </div>
+            <button onclick="closeAdminDashboard()" class="lg:hidden px-3 py-1.5 rounded-full bg-forest text-white border border-gold/30 text-xs">Exit</button>
+          </div>
+
+          <nav class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+            <button onclick="renderAdminTab('overview')" data-admin-tab="overview" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-forest text-white border border-gold/40 shrink-0">Overview</button>
+            <button onclick="renderAdminTab('products')" data-admin-tab="products" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Products</button>
+            <button onclick="renderAdminTab('categories')" data-admin-tab="categories" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Categories</button>
+            <button onclick="renderAdminTab('inventory')" data-admin-tab="inventory" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Inventory</button>
+            <button onclick="renderAdminTab('orders')" data-admin-tab="orders" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Orders</button>
+            <button onclick="renderAdminTab('customers')" data-admin-tab="customers" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Customers</button>
+            <button onclick="renderAdminTab('reviews')" data-admin-tab="reviews" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Review Moderation</button>
+            <button onclick="renderAdminTab('discounts')" data-admin-tab="discounts" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Discounts</button>
+            <button onclick="renderAdminTab('content')" data-admin-tab="content" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Content</button>
+            <button onclick="renderAdminTab('settings')" data-admin-tab="settings" class="admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0">Settings</button>
+          </nav>
+        </div>
+
+        <div class="hidden lg:block pt-6 border-t border-sage/20 space-y-3">
+          <p class="text-[11px] text-mint/65 leading-relaxed">
+            Temporary browser memory state. Production requires secure backend auth &amp; database.
+          </p>
+          <button onclick="closeAdminDashboard()" class="w-full py-2.5 rounded-xl bg-white text-emerald font-display font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-white transition-colors">
+            Return to Storefront
+          </button>
+        </div>
+      </aside>
+
+      <!-- Admin Main View -->
+      <main id="admin-main-view" class="flex-1 p-5 sm:p-8 lg:p-10 overflow-y-auto bg-mint text-charcoal">
+        <!-- Rendered by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[150] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    /* ==========================================================
+       STATE & DEMO CATALOG DATA (Clearly Marked Demo Placeholders)
+    ========================================================== */
+    const appState = {
+      products: [
+        // HAIRCARE (3)
+        {
+          id: 'o2-h1',
+          name: 'Botanical Silk Gloss Elixir',
+          category: 'Haircare',
+          format: 'Oil/Serum',
+          focus: ['Hydration', 'Lightweight Feel'],
+          price: 1650,
+          originalPrice: 1950,
+          stock: 42,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=800&q=85',
+          description: 'A weightless, luminous finishing oil designed to leave hair feeling silky and manageable for everyday styling rituals. (Demo placeholder description.)',
+          size: '50 ml'
+        },
+        {
+          id: 'o2-h2',
+          name: 'Cloud-Lather Scalp Cleanser',
+          category: 'Haircare',
+          format: 'Cleanser',
+          focus: ['Daily Refresh', 'Gentle Care'],
+          price: 1290,
+          originalPrice: null,
+          stock: 58,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=800&q=85',
+          description: 'A gentle, airy daily cleanser crafted to refresh the scalp and hair without heaviness. (Demo placeholder description.)',
+          size: '250 ml'
+        },
+        {
+          id: 'o2-h3',
+          name: 'Velvet Moisture Hair Masque',
+          category: 'Haircare',
+          format: 'Mask/Balm',
+          focus: ['Hydration', 'Gentle Care'],
+          price: 1850,
+          originalPrice: 2200,
+          stock: 29,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=85',
+          description: 'A rich, enveloping weekly masque formulated for soft, touchable strands. (Demo placeholder description.)',
+          size: '200 ml'
+        },
+        // SKINCARE (3)
+        {
+          id: 'o2-s1',
+          name: 'Dew-Drop Hydration Serum',
+          category: 'Skincare',
+          format: 'Oil/Serum',
+          focus: ['Hydration', 'Lightweight Feel'],
+          price: 2150,
+          originalPrice: 2500,
+          stock: 64,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85',
+          description: 'A fluid, fast-absorbing daily serum designed to impart a fresh, dewy finish. (Demo placeholder description.)',
+          size: '30 ml'
+        },
+        {
+          id: 'o2-s2',
+          name: 'Porcelain Milk Gel Cleanser',
+          category: 'Skincare',
+          format: 'Cleanser',
+          focus: ['Daily Refresh', 'Gentle Care'],
+          price: 1150,
+          originalPrice: null,
+          stock: 73,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=85',
+          description: 'A cushiony milk-to-gel cleanser that leaves skin feeling soft, calm, and refreshed. (Demo placeholder description.)',
+          size: '150 ml'
+        },
+        {
+          id: 'o2-s3',
+          name: 'Soft Lavender Night Balm',
+          category: 'Skincare',
+          format: 'Mask/Balm',
+          focus: ['Hydration', 'Gentle Care'],
+          price: 2400,
+          originalPrice: 2750,
+          stock: 31,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=85',
+          description: 'A velvety evening balm that melts on contact for an unhurried nighttime ritual. (Demo placeholder description.)',
+          size: '50 ml'
+        },
+        // BODY CARE (3)
+        {
+          id: 'o2-b1',
+          name: 'Sunlit Citrus Body Oil',
+          category: 'Body Care',
+          format: 'Oil/Serum',
+          focus: ['Hydration', 'Lightweight Feel'],
+          price: 1790,
+          originalPrice: 2100,
+          stock: 47,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=85',
+          description: 'A satin-finish body oil with bright botanical notes for luminous, supple-feeling skin. (Demo placeholder description.)',
+          size: '100 ml'
+        },
+        {
+          id: 'o2-b2',
+          name: 'Botanical Mist Body Wash',
+          category: 'Body Care',
+          format: 'Cleanser',
+          focus: ['Daily Refresh', 'Gentle Care'],
+          price: 1090,
+          originalPrice: null,
+          stock: 81,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=85',
+          description: 'An aromatic daily wash that transforms your shower into a vibrant sensory retreat. (Demo placeholder description.)',
+          size: '300 ml'
+        },
+        {
+          id: 'o2-b3',
+          name: 'Whipped Butter Soufflé',
+          category: 'Body Care',
+          format: 'Mask/Balm',
+          focus: ['Hydration', 'Gentle Care'],
+          price: 1550,
+          originalPrice: 1850,
+          stock: 38,
+          badge: 'DEMO PLACEHOLDER',
+          image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=85',
+          description: 'An ultra-whipped body cream that glides on effortlessly for lasting softness. (Demo placeholder description.)',
+          size: '200 ml'
+        }
+      ],
+      gifts: [
+        {
+          id: 'o2-g1',
+          name: 'The Self-Care Edit',
+          subtitle: 'Self-Care Gift Set',
+          price: 3490,
+          originalPrice: 4100,
+          image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85',
+          description: 'Curated trio of daily essentials housed in a reusable cobalt keepsake box. (Demo placeholder gift.)'
+        },
+        {
+          id: 'o2-g2',
+          name: 'Everyday Beauty Essentials',
+          subtitle: 'Discovery Collection',
+          price: 2690,
+          originalPrice: null,
+          image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=85',
+          description: 'Travel-friendly silhouettes from Haircare, Skincare, and Body Care. (Demo placeholder gift.)'
+        },
+        {
+          id: 'o2-g3',
+          name: 'The Universe Collector Box',
+          subtitle: 'Luxury Gift Collection',
+          price: 5490,
+          originalPrice: 6400,
+          image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85',
+          description: 'Our signature sculptural gift presentation for unforgettable celebrations. (Demo placeholder gift.)'
+        }
+      ],
+      ingredients: [
+        {
+          id: 'ing-1',
+          name: 'Cold-Pressed Botanical Oil Blend',
+          code: 'SPECIMEN 01',
+          origin: 'Placeholder — Awaiting Verified INCI',
+          image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85',
+          summary: 'Selected for its silky, lightweight cosmetic texture and smooth skin feel. Full verified INCI nomenclature will be published upon final formulation sign-off.',
+          linkedProductIds: ['o2-h1', 'o2-b1']
+        },
+        {
+          id: 'ing-2',
+          name: 'Plant-Derived Moisture Complex',
+          code: 'SPECIMEN 02',
+          origin: 'Placeholder — Awaiting Verified INCI',
+          image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=85',
+          summary: 'Included in our daily skincare and haircare textures for a fresh, supple sensory experience. No medical claims are made; awaiting verified supplier documentation.',
+          linkedProductIds: ['o2-s1', 'o2-h3']
+        },
+        {
+          id: 'ing-3',
+          name: 'Aromatic Botanical Distillate',
+          code: 'SPECIMEN 03',
+          origin: 'Placeholder — Awaiting Verified INCI',
+          image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85',
+          summary: 'Crafted to bring a calming, modern fragrance profile to evening balms and body washes. Awaiting final verified INCI listing.',
+          linkedProductIds: ['o2-s3', 'o2-b2']
+        }
+      ],
+      articles: [
+        {
+          id: 'art-1',
+          category: 'Haircare Guide',
+          title: 'The Art of the Five-Minute Gloss Ritual',
+          readTime: '3 min read',
+          image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85',
+          excerpt: 'How layering lightweight botanical cleansers and finishing elixirs transforms your daily hair routine.',
+          body: 'This is a clearly marked placeholder editorial article for The O2 Journal. In the final production release, this space will feature genuine O2 Organics haircare guides, stylist interviews, and ritual photography. Focus on gentle detangling, mindful application, and celebrating your natural texture.'
+        },
+        {
+          id: 'art-2',
+          category: 'Skincare Education',
+          title: 'Minimalist Layering for Everyday Radiance',
+          readTime: '4 min read',
+          image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=85',
+          excerpt: 'Why thoughtful, pared-back routines often feel better than complicated ten-step shelves.',
+          body: 'This is a clearly marked placeholder editorial article for The O2 Journal. Real brand editorial copy will replace this text prior to launch. Explore how pairing a gentle cleanser with a fluid daily serum creates a calm, repeatable morning ritual.'
+        },
+        {
+          id: 'art-3',
+          category: 'Bodycare Rituals',
+          title: 'Turning Evening Showers Into a Sensory Sanctuary',
+          readTime: '3 min read',
+          image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85',
+          excerpt: 'Warm water, aromatic botanical washes, and whipped body creams to close the day with intention.',
+          body: 'This is a clearly marked placeholder editorial article for The O2 Journal. Designed to demonstrate the full editorial reading experience with luxury typography and photography until official O2 Organics stories are published.'
+        }
+      ],
+      bag: [],
+      wishlist: [],
+      recentlyViewed: [],
+      orders: [],
+      reviews: [], // Strictly empty by default — zero fabricated reviews
+      promoCodes: [
+        { code: 'UNIVERSE10', discountPercent: 10, active: true },
+        { code: 'O2WELCOME15', discountPercent: 15, active: true }
+      ],
+      appliedPromo: null,
+      activeFilter: 'All',
+      activeIngredientId: 'ing-1',
+      ritualCategory: 'Haircare',
+      ritualSelectedIds: [],
+      finderStep: 1,
+      finderAnswers: { category: null, focus: null, format: null },
+      account: {
+        loggedIn: false,
+        name: 'Guest Explorer',
+        email: '',
+        addresses: ['Demo Address: 42 Marine Drive, Mumbai 400020 (Preview Only)']
+      }
+    };
+
+    /* ==========================================================
+       UTILITIES
+    ========================================================== */
+    const formatINR = (num) => '₹' + Number(num || 0).toLocaleString('en-IN');
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-ink text-porcelain px-5 py-3.5 rounded-2xl shadow-2xl border border-porcelain/15 text-xs sm:text-sm font-medium flex items-center gap-3 transform translate-y-4 opacity-0 transition-all duration-300';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-butter shrink-0"></span><span>${message}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-4', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* ==========================================================
+       1. WELCOME EXPERIENCE
+    ========================================================== */
+    function initWelcomeExperience() {
+      const welcome = document.getElementById('welcome-screen');
+      if (sessionStorage.getItem('o2_welcome_seen') === 'true') {
+        welcome.classList.add('hidden');
+        return;
+      }
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced && typeof gsap !== 'undefined') {
+        const tl = gsap.timeline();
+        tl.to(['#welcome-orb-cobalt', '#welcome-orb-tangerine', '#welcome-orb-butter'], {
+          opacity: 1, scale: 1, duration: 1.1, stagger: 0.15, ease: 'power3.out'
+        })
+        .from('#welcome-ring-outer', { scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.6)' }, '-=0.8')
+        .from('#welcome-brand', { y: 80, opacity: 0, duration: 0.8, ease: 'power4.out' }, '-=0.4')
+        .from('#welcome-sub', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+        .from('#welcome-cta-wrap', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3');
+      }
+
+      const dismiss = () => {
+        sessionStorage.setItem('o2_welcome_seen', 'true');
+        welcome.classList.add('is-leaving');
+        setTimeout(() => welcome.classList.add('hidden'), 900);
+      };
+
+      document.getElementById('enter-experience-btn').addEventListener('click', dismiss);
+      document.getElementById('skip-welcome-btn').addEventListener('click', dismiss);
+    }
+
+    /* ==========================================================
+       2. FLOATING NAV & MOBILE MENU
+    ========================================================== */
+    function initNavigation() {
+      const navBar = document.getElementById('nav-bar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navBar.classList.add('nav-floating');
+        } else {
+          navBar.classList.remove('nav-floating');
+        }
+      }, { passive: true });
+    }
+
+    function openMobileMenu() {
+      const m = document.getElementById('mobile-menu');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeMobileMenu() {
+      const m = document.getElementById('mobile-menu');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* ==========================================================
+       3 & 4. GSAP MOTION & HORIZONTAL STORYTELLING
+    ========================================================== */
+    function initMotion() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero Stagger
+      gsap.from('.hero-reveal', {
+        y: 32,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out',
+        delay: 0.15
+      });
+
+      // Horizontal Brand Story on Desktop (>= 1024px)
+      ScrollTrigger.matchMedia({
+        '(min-width: 1024px)': function () {
+          const track = document.getElementById('story-track');
+          const panels = gsap.utils.toArray('.story-panel');
+          if (!track || panels.length < 2) return;
+          gsap.to(track, {
+            xPercent: -100 * (panels.length - 1) / panels.length,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#story',
+              pin: true,
+              scrub: 1,
+              end: () => '+=' + (window.innerWidth * (panels.length - 1))
+            }
+          });
+        }
+      });
+    }
+
+    /* ==========================================================
+       6. CATALOG RENDERING, FILTERING, SORTING & PDP
+    ========================================================== */
+    function filterCatalogAndScroll(category) {
+      setCatalogFilter(category);
+      const el = document.getElementById('catalog');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setCatalogFilter(category) {
+      appState.activeFilter = category;
+      document.querySelectorAll('.catalog-tab').forEach(btn => {
+        const isMatch = btn.dataset.filter === category;
+        btn.className = isMatch
+          ? 'catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink text-porcelain transition-colors'
+          : 'catalog-tab px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-ink/5 text-ink hover:bg-cobalt hover:text-porcelain transition-colors';
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const sortVal = document.getElementById('catalog-sort').value;
+      let items = [...appState.products];
+
+      if (appState.activeFilter !== 'All') {
+        items = items.filter(p => p.category === appState.activeFilter);
+      }
+
+      if (sortVal === 'price-asc') items.sort((a, b) => a.price - b.price);
+      if (sortVal === 'price-desc') items.sort((a, b) => b.price - a.price);
+      if (sortVal === 'discount') {
+        items.sort((a, b) => ((b.originalPrice || b.price) - b.price) - ((a.originalPrice || a.price) - a.price));
+      }
+
+      grid.innerHTML = items.map((p, idx) => {
+        const isWish = appState.wishlist.includes(p.id);
+        const discountPct = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+        const accentBg = p.category === 'Haircare' ? 'bg-cobalt/10 text-cobalt' : p.category === 'Skincare' ? 'bg-lavender text-ink' : 'bg-butter text-ink';
+        return `
+          <article class="product-card group bg-white rounded-4xl overflow-hidden border border-ink/8 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+            <div class="relative aspect-[4/5] overflow-hidden bg-porcelain cursor-pointer" onclick="openPDP('${p.id}')">
+              <img src="${p.image}" onerror="this.src='https://placehold.co/600x750/F8F7F2/171717?text=O2+Product'" alt="${p.name}" class="product-card-img w-full h-full object-cover" />
+              <!-- Top Badges -->
+              <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-display font-bold uppercase tracking-wider ${accentBg}">${p.category}</span>
+                ${discountPct > 0 ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-display font-bold uppercase tracking-wider bg-tangerine text-porcelain">-${discountPct}%</span>` : ''}
+              </div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-ink/70 text-porcelain text-[9px] uppercase tracking-widest backdrop-blur-sm">${p.badge}</span>
+              <!-- Wishlist Button -->
+              <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Toggle Wishlist" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-porcelain/90 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform">
+                <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-tangerine text-tangerine' : 'text-ink'}"></i>
+              </button>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openPDP('${p.id}')" class="font-display font-bold text-lg sm:text-xl leading-snug cursor-pointer hover:text-cobalt transition-colors">${p.name}</h3>
+                </div>
+                <p class="text-xs text-ink/55 mt-1">${p.format} &middot; ${p.size}</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-ink/8 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-display font-bold text-lg text-ink">${formatINR(p.price)}</span>
+                  ${p.originalPrice ? `<span class="text-xs text-ink/45 line-through ml-1.5">${formatINR(p.originalPrice)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPDP('${p.id}')" class="px-3.5 py-2 rounded-full border border-ink/15 text-xs font-medium hover:border-cobalt hover:text-cobalt transition-colors">Quick View</button>
+                  <button onclick="addToBag('${p.id}')" class="px-4 py-2 rounded-full bg-ink text-porcelain text-xs font-display font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">Add</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openPDP(productId) {
+      const p = appState.products.find(x => x.id === productId) || appState.gifts.find(x => x.id === productId);
+      if (!p) return;
+
+      // Track Recently Viewed
+      if (appState.products.some(x => x.id === p.id)) {
+        appState.recentlyViewed = [p.id, ...appState.recentlyViewed.filter(id => id !== p.id)].slice(0, 6);
+        renderRecentlyViewed();
+      }
+
+      const related = appState.products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 2);
+      const isWish = appState.wishlist.includes(p.id);
+
+      document.getElementById('pdp-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-6 bg-lavender/20 relative aspect-square md:aspect-auto">
+            <img src="${p.image}" onerror="this.src='https://placehold.co/700x800/F8F7F2/171717?text=O2'" alt="${p.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-ink/75 text-porcelain text-[10px] uppercase tracking-widest">DEMO PLACEHOLDER</span>
+          </div>
+          <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-display font-semibold uppercase tracking-[0.2em] text-cobalt">${p.category || p.subtitle}</span>
+                <button onclick="closeModal('pdp-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-4xl tracking-tight">${p.name}</h3>
+              <div class="mt-3 flex items-baseline gap-3">
+                <span class="font-display font-bold text-2xl text-ink">${formatINR(p.price)}</span>
+                ${p.originalPrice ? `<span class="text-sm text-ink/45 line-through">${formatINR(p.originalPrice)}</span>` : ''}
+                ${p.size ? `<span class="text-xs text-ink/50 ml-auto">${p.size}</span>` : ''}
+              </div>
+              <p class="mt-5 text-sm sm:text-base text-ink/75 leading-relaxed">${p.description}</p>
+
+              <div class="mt-6 flex items-center gap-3">
+                <button onclick="addToBag('${p.id}'); closeModal('pdp-modal')" class="flex-1 py-4 rounded-full bg-cobalt text-porcelain font-display font-semibold text-xs uppercase tracking-[0.2em] hover:bg-ink transition-colors">
+                  Add to Bag &mdash; ${formatINR(p.price)}
+                </button>
+                <button onclick="toggleWishlist('${p.id}'); openPDP('${p.id}')" class="p-4 rounded-full border border-ink/20 hover:border-tangerine transition-colors">
+                  <i data-lucide="heart" class="w-5 h-5 ${isWish ? 'fill-tangerine text-tangerine' : 'text-ink'}"></i>
+                </button>
+              </div>
+            </div>
+
+            ${related.length ? `
+              <div class="mt-8 pt-6 border-t border-ink/10">
+                <p class="text-xs font-display uppercase tracking-[0.2em] text-ink/50 mb-3">Pair It With</p>
+                <div class="grid grid-cols-2 gap-3">
+                  ${related.map(r => `
+                    <button onclick="openPDP('${r.id}')" class="flex items-center gap-3 p-2 rounded-2xl bg-white border border-ink/10 hover:border-cobalt text-left transition-colors">
+                      <img src="${r.image}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                      <div class="min-w-0">
+                        <p class="text-xs font-semibold truncate">${r.name}</p>
+                        <p class="text-xs text-ink/60">${formatINR(r.price)}</p>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+        <!-- Sticky Mobile Add-to-Bag Bar -->
+        <div class="sm:hidden sticky bottom-0 left-0 right-0 bg-porcelain border-t border-ink/10 p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold truncate max-w-[160px]">${p.name}</p>
+            <p class="font-display font-bold text-sm">${formatINR(p.price)}</p>
+          </div>
+          <button onclick="addToBag('${p.id}'); closeModal('pdp-modal')" class="px-6 py-3 rounded-full bg-cobalt text-porcelain font-display text-xs uppercase tracking-widest">Add to Bag</button>
+        </div>
+      `;
+      openModal('pdp-modal');
+    }
+
+    function renderRecentlyViewed() {
+      const sec = document.getElementById('recently-viewed-section');
+      const grid = document.getElementById('recently-viewed-grid');
+      if (!appState.recentlyViewed.length) return;
+      sec.classList.remove('hidden');
+      grid.innerHTML = appState.recentlyViewed.map(id => {
+        const p = appState.products.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <div onclick="openPDP('${p.id}')" class="w-44 shrink-0 bg-white rounded-3xl p-3 border border-ink/10 cursor-pointer hover:border-cobalt transition-colors">
+            <img src="${p.image}" class="w-full aspect-square object-cover rounded-2xl mb-2.5" />
+            <p class="text-xs font-display font-bold truncate">${p.name}</p>
+            <p class="text-xs text-ink/60 mt-0.5">${formatINR(p.price)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================
+       7. BEAUTY FINDER (4-Step Interactive Flow)
+    ========================================================== */
+    function renderBeautyFinder() {
+      const stage = document.getElementById('finder-stage');
+      const step = appState.finderStep;
+
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById(`finder-prog-${i}`);
+        bar.className = i <= step ? 'h-1.5 flex-1 rounded-full bg-butter transition-all' : 'h-1.5 flex-1 rounded-full bg-porcelain/20 transition-all';
+      }
+
+      if (step === 1) {
+        stage.innerHTML = `
+          <div class="space-y-6 text-center">
+            <p class="text-xs uppercase tracking-[0.25em] text-porcelain/50">Step 01 of 03</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">What are you exploring today?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              ${['Haircare', 'Skincare', 'Body Care'].map(cat => `
+                <button onclick="selectFinderAnswer('category', '${cat}', 2)" class="p-6 rounded-3xl border border-porcelain/20 hover:border-butter hover:bg-porcelain/10 transition-all text-left group">
+                  <p class="font-display font-bold text-xl group-hover:text-butter">${cat}</p>
+                  <p class="text-xs text-porcelain/60 mt-1">Explore ${cat.toLowerCase()} essentials</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (step === 2) {
+        stage.innerHTML = `
+          <div class="space-y-6 text-center">
+            <p class="text-xs uppercase tracking-[0.25em] text-porcelain/50">Step 02 of 03</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">What cosmetic feel do you prefer?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 max-w-2xl mx-auto">
+              ${['Hydration', 'Lightweight Feel', 'Daily Refresh', 'Gentle Care'].map(f => `
+                <button onclick="selectFinderAnswer('focus', '${f}', 3)" class="p-5 rounded-3xl border border-porcelain/20 hover:border-tangerine hover:bg-porcelain/10 transition-all text-left">
+                  <p class="font-display font-bold text-lg">${f}</p>
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="appState.finderStep = 1; renderBeautyFinder()" class="text-xs uppercase tracking-widest text-porcelain/50 hover:text-porcelain">← Back</button>
+          </div>
+        `;
+      } else if (step === 3) {
+        stage.innerHTML = `
+          <div class="space-y-6 text-center">
+            <p class="text-xs uppercase tracking-[0.25em] text-porcelain/50">Step 03 of 03</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Which format are you drawn to?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              ${['Cleanser', 'Oil/Serum', 'Mask/Balm'].map(fmt => `
+                <button onclick="selectFinderAnswer('format', '${fmt}', 4)" class="p-5 rounded-3xl border border-porcelain/20 hover:border-lavender hover:bg-porcelain/10 transition-all">
+                  <p class="font-display font-bold text-lg">${fmt}</p>
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="appState.finderStep = 2; renderBeautyFinder()" class="text-xs uppercase tracking-widest text-porcelain/50 hover:text-porcelain">← Back</button>
+          </div>
+        `;
+      } else {
+        const { category, focus, format } = appState.finderAnswers;
+        let matches = appState.products.filter(p => p.category === category);
+        const exact = matches.filter(p => p.format === format || p.focus.includes(focus));
+        const finalMatches = exact.length ? exact : matches;
+
+        stage.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs uppercase tracking-[0.22em] text-butter">Your Curated Preview Matches</p>
+                <h3 class="font-display font-bold text-2xl mt-1">${category} &middot; ${focus} &middot; ${format}</h3>
+              </div>
+              <button onclick="resetFinder()" class="px-4 py-2 rounded-full border border-porcelain/25 text-xs uppercase tracking-wider hover:bg-porcelain hover:text-ink transition-colors self-start">Restart</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${finalMatches.map(p => `
+                <div class="bg-porcelain text-ink rounded-3xl p-4 flex flex-col justify-between">
+                  <div>
+                    <img src="${p.image}" class="w-full aspect-[4/3] object-cover rounded-2xl mb-3" />
+                    <span class="text-[10px] uppercase tracking-widest text-cobalt font-semibold">${p.badge}</span>
+                    <h4 class="font-display font-bold text-base mt-0.5">${p.name}</h4>
+                    <p class="text-xs text-ink/65 mt-1 line-clamp-2">${p.description}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+                    <span class="font-display font-bold">${formatINR(p.price)}</span>
+                    <button onclick="addToBag('${p.id}')" class="px-4 py-2 rounded-full bg-cobalt text-porcelain text-xs font-display uppercase tracking-wider hover:bg-ink transition-colors">Add to Bag</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectFinderAnswer(key, val, nextStep) {
+      appState.finderAnswers[key] = val;
+      appState.finderStep = nextStep;
+      renderBeautyFinder();
+    }
+
+    function resetFinder() {
+      appState.finderStep = 1;
+      appState.finderAnswers = { category: null, focus: null, format: null };
+      renderBeautyFinder();
+    }
+
+    /* ==========================================================
+       8. INGREDIENT UNIVERSE
+    ========================================================== */
+    function renderIngredients() {
+      const list = document.getElementById('ingredient-list');
+      const panel = document.getElementById('ingredient-detail-panel');
+      const active = appState.ingredients.find(i => i.id === appState.activeIngredientId) || appState.ingredients[0];
+
+      list.innerHTML = appState.ingredients.map(ing => {
+        const isSelected = ing.id === active.id;
+        return `
+          <button onclick="appState.activeIngredientId='${ing.id}'; renderIngredients()" class="w-full text-left p-5 rounded-3xl border transition-all flex items-center justify-between gap-4 ${isSelected ? 'bg-cobalt text-porcelain border-cobalt shadow-lg' : 'bg-white text-ink border-ink/10 hover:border-cobalt'}">
+            <div>
+              <p class="text-[10px] font-display uppercase tracking-[0.22em] ${isSelected ? 'text-butter' : 'text-ink/50'}">${ing.code}</p>
+              <p class="font-display font-bold text-lg mt-0.5">${ing.name}</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 shrink-0"></i>
+          </button>
+        `;
+      }).join('');
+
+      const linked = appState.products.filter(p => active.linkedProductIds.includes(p.id));
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <div class="sm:col-span-5">
+            <img src="${active.image}" onerror="this.src='https://placehold.co/500x500/343DE8/F8F7F2?text=Specimen'" alt="${active.name}" class="w-full aspect-square object-cover rounded-3xl border border-porcelain/15" />
+          </div>
+          <div class="sm:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-butter/20 text-butter text-[10px] font-display uppercase tracking-widest">${active.origin}</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">${active.name}</h3>
+            <p class="text-sm text-porcelain/75 leading-relaxed">${active.summary}</p>
+            <div class="pt-2">
+              <p class="text-[11px] uppercase tracking-widest text-porcelain/50 mb-2.5">Featured In (Demo)</p>
+              <div class="flex flex-wrap gap-2">
+                ${linked.map(p => `
+                  <button onclick="openPDP('${p.id}')" class="px-3.5 py-2 rounded-full bg-porcelain/10 hover:bg-porcelain hover:text-ink text-xs font-medium transition-colors">${p.name}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    /* ==========================================================
+       9. BEAUTY RITUAL BUILDER
+    ========================================================== */
+    function setRitualCategory(cat) {
+      appState.ritualCategory = cat;
+      document.querySelectorAll('.ritual-cat-btn').forEach(btn => {
+        const active = btn.dataset.ritualCat === cat;
+        btn.className = active
+          ? 'ritual-cat-btn px-5 py-2.5 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-cobalt text-porcelain transition-colors'
+          : 'ritual-cat-btn px-5 py-2.5 rounded-full text-xs font-display font-semibold uppercase tracking-wider bg-porcelain text-ink border border-ink/15 hover:border-cobalt transition-colors';
+      });
+      renderRitualBuilder();
+    }
+
+    function toggleRitualProduct(id) {
+      if (appState.ritualSelectedIds.includes(id)) {
+        appState.ritualSelectedIds = appState.ritualSelectedIds.filter(x => x !== id);
+      } else {
+        appState.ritualSelectedIds.push(id);
+      }
+      renderRitualBuilder();
+    }
+
+    function renderRitualBuilder() {
+      const grid = document.getElementById('ritual-products-grid');
+      const items = appState.products.filter(p => p.category === appState.ritualCategory);
+
+      grid.innerHTML = items.map(p => {
+        const selected = appState.ritualSelectedIds.includes(p.id);
+        return `
+          <div onclick="toggleRitualProduct('${p.id}')" class="cursor-pointer rounded-3xl p-4 bg-porcelain border-2 transition-all ${selected ? 'border-cobalt shadow-lg scale-[1.01]' : 'border-transparent hover:border-ink/20'}">
+            <div class="relative aspect-square rounded-2xl overflow-hidden mb-3">
+              <img src="${p.image}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center ${selected ? 'bg-cobalt text-porcelain' : 'bg-porcelain/90 text-ink'}">
+                <i data-lucide="${selected ? 'check' : 'plus'}" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p class="font-display font-bold text-sm leading-snug">${p.name}</p>
+            <p class="text-xs text-ink/60 mt-1">${formatINR(p.price)}</p>
+          </div>
+        `;
+      }).join('');
+
+      const selectedProducts = appState.products.filter(p => appState.ritualSelectedIds.includes(p.id));
+      const total = selectedProducts.reduce((sum, p) => sum + p.price, 0);
+
+      document.getElementById('ritual-count-pill').textContent = `${selectedProducts.length} Selected`;
+      document.getElementById('ritual-total-price').textContent = formatINR(total);
+      document.getElementById('add-ritual-to-bag-btn').disabled = selectedProducts.length === 0;
+
+      const listEl = document.getElementById('ritual-selected-list');
+      if (!selectedProducts.length) {
+        listEl.innerHTML = `<p class="py-8 text-center">Select products on the left to compose your ritual.</p>`;
+      } else {
+        listEl.innerHTML = selectedProducts.map(p => `
+          <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-ink/8">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${p.image}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-ink truncate">${p.name}</p>
+                <p class="text-[11px] text-ink/60">${formatINR(p.price)}</p>
+              </div>
+            </div>
+            <button onclick="toggleRitualProduct('${p.id}')" class="p-1.5 text-ink/40 hover:text-tangerine"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function addRitualToBag() {
+      appState.ritualSelectedIds.forEach(id => addToBag(id, false));
+      showToast(`Added ${appState.ritualSelectedIds.length} ritual items to your bag.`);
+      openBagDrawer();
+    }
+
+    /* ==========================================================
+       11. THE O2 JOURNAL & 13. GIFTS
+    ========================================================== */
+    function renderJournal() {
+      document.getElementById('journal-grid').innerHTML = appState.articles.map(art => `
+        <article onclick="openArticle('${art.id}')" class="group cursor-pointer bg-white rounded-4xl overflow-hidden border border-ink/8 hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden relative">
+            <img src="${art.image}" onerror="this.src='https://placehold.co/800x500/DCD5F5/171717?text=O2+Journal'" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/75 text-porcelain text-[10px] uppercase tracking-widest">Placeholder Article</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-display font-semibold uppercase tracking-widest text-cobalt">${art.category} &middot; ${art.readTime}</p>
+              <h3 class="font-display font-bold text-xl mt-2 group-hover:text-cobalt transition-colors">${art.title}</h3>
+              <p class="text-sm text-ink/70 mt-2 line-clamp-2">${art.excerpt}</p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-xs font-display font-semibold uppercase tracking-widest mt-5 text-ink group-hover:text-tangerine">
+              Read Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openArticle(id) {
+      const art = appState.articles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById('article-content').innerHTML = `
+        <div class="relative aspect-[16/9]">
+          <img src="${art.image}" class="w-full h-full object-cover" />
+          <button onclick="closeModal('article-modal')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-porcelain text-ink flex items-center justify-center shadow-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="absolute bottom-4 left-6 px-3 py-1 rounded-full bg-ink/80 text-porcelain text-[10px] uppercase tracking-widest">Placeholder Article</span>
+        </div>
+        <div class="p-6 sm:p-10 space-y-4">
+          <p class="text-xs font-display font-semibold uppercase tracking-[0.22em] text-cobalt">${art.category} &middot; ${art.readTime}</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">${art.title}</h2>
+          <p class="font-serif italic text-xl text-ink/75">${art.excerpt}</p>
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed pt-2">${art.body}</p>
+        </div>
+      `;
+      openModal('article-modal');
+    }
+
+    function renderGifts() {
+      document.getElementById('gifts-grid').innerHTML = appState.gifts.map(g => `
+        <div class="bg-porcelain rounded-4xl overflow-hidden border border-ink/10 shadow-md flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden relative cursor-pointer" onclick="openPDP('${g.id}')">
+            <img src="${g.image}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/75 text-porcelain text-[10px] uppercase tracking-widest">Demo Placeholder</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-display uppercase tracking-widest text-tangerine font-semibold">${g.subtitle}</p>
+              <h3 class="font-display font-bold text-2xl mt-1">${g.name}</h3>
+              <p class="text-sm text-ink/70 mt-2">${g.description}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="font-display font-bold text-xl">${formatINR(g.price)}</span>
+              <button onclick="addToBag('${g.id}')" class="px-5 py-2.5 rounded-full bg-ink text-porcelain text-xs font-display uppercase tracking-widest hover:bg-cobalt transition-colors">Add Gift</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================
+       12. AUTHENTIC CUSTOMER REVIEWS (Zero Fabricated Reviews)
+    ========================================================== */
+    function renderReviews() {
+      const container = document.getElementById('reviews-container');
+      const approved = appState.reviews.filter(r => r.status === 'approved');
+
+      if (!approved.length) {
+        container.innerHTML = `
+          <div class="rounded-4xl bg-white border border-ink/10 p-8 sm:p-12 text-center max-w-2xl mx-auto">
+            <div class="w-14 h-14 rounded-full bg-lavender/60 text-cobalt mx-auto flex items-center justify-center mb-4">
+              <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl">No Verified Reviews Yet</h3>
+            <p class="text-sm text-ink/70 mt-2 leading-relaxed">
+              We never fabricate testimonials or star ratings. Real verified customer reviews will appear here after launch.
+            </p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${approved.map(r => `
+              <div class="bg-white rounded-3xl p-6 border border-ink/10 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-display font-bold text-tangerine">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-ink/80 text-[10px] font-semibold uppercase">Unverified Demo Preview</span>
+                </div>
+                <p class="text-sm text-ink/80 leading-relaxed">"${r.text}"</p>
+                <div class="pt-2 border-t border-ink/8 text-xs text-ink/60">
+                  <strong class="text-ink">${r.name}</strong> &middot; ${r.productName}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function openReviewModal() {
+      const sel = document.getElementById('rev-product');
+      sel.innerHTML = appState.products.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+      openModal('review-modal');
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      appState.reviews.unshift({
+        id: 'rev-' + Date.now(),
+        name: document.getElementById('rev-name').value.trim(),
+        productName: document.getElementById('rev-product').value,
+        rating: Number(document.getElementById('rev-rating').value),
+        text: document.getElementById('rev-text').value.trim(),
+        status: 'pending'
+      });
+      e.target.reset();
+      closeModal('review-modal');
+      showToast('Preview review sent to Admin moderation queue.');
+    }
+
+    /* ==========================================================
+       14. SHOPPING BAG, WISHLIST, SEARCH, CHECKOUT & TRACKING
+    ========================================================== */
+    function getItemById(id) {
+      return appState.products.find(p => p.id === id) || appState.gifts.find(g => g.id === id);
+    }
+
+    function addToBag(id, notify = true) {
+      const item = getItemById(id);
+      if (!item) return;
+      const existing = appState.bag.find(b => b.id === id);
+      if (existing) existing.qty += 1;
+      else appState.bag.push({ id: item.id, name: item.name, price: item.price, image: item.image, qty: 1 });
+      updateBagUI();
+      if (notify) showToast(`Added "${item.name}" to your bag.`);
+    }
+
+    function updateBagQty(id, delta) {
+      const item = appState.bag.find(b => b.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) appState.bag = appState.bag.filter(b => b.id !== id);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const count = appState.bag.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('bag-count-badge').textContent = count;
+
+      const container = document.getElementById('bag-items-container');
+      const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+      if (!appState.bag.length) {
+        container.innerHTML = `<div class="text-center py-16 text-ink/50 text-sm">Your shopping bag is currently empty.</div>`;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = appState.bag.map(item => `
+          <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-ink/8">
+            <img src="${item.image}" class="w-16 h-20 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="font-display font-bold text-sm truncate">${item.name}</p>
+              <p class="text-xs text-ink/60 mt-0.5">${formatINR(item.price)}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center gap-2 border border-ink/15 rounded-full px-2 py-0.5 text-xs">
+                  <button onclick="updateBagQty('${item.id}', -1)" class="px-1.5 hover:text-cobalt">-</button>
+                  <span class="font-semibold">${item.qty}</span>
+                  <button onclick="updateBagQty('${item.id}', 1)" class="px-1.5 hover:text-cobalt">+</button>
+                </div>
+                <button onclick="updateBagQty('${item.id}', -999)" class="text-xs text-ink/45 hover:text-tangerine">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = appState.bag.reduce((s, i) => s + i.price * i.qty, 0);
+      let discount = 0;
+      if (appState.appliedPromo) {
+        discount = Math.round(subtotal * (appState.appliedPromo.discountPercent / 100));
+        document.getElementById('bag-discount-row').classList.remove('hidden');
+        document.getElementById('bag-discount-row').classList.add('flex');
+        document.getElementById('bag-discount').textContent = '-' + formatINR(discount);
+      } else {
+        document.getElementById('bag-discount-row').classList.add('hidden');
+      }
+
+      document.getElementById('bag-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('bag-total').textContent = formatINR(subtotal - discount);
+    }
+
+    function applyPromoCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('promo-code-input').value.trim().toUpperCase();
+      const found = appState.promoCodes.find(p => p.code === input && p.active);
+      const status = document.getElementById('promo-status');
+      status.classList.remove('hidden');
+      if (found) {
+        appState.appliedPromo = found;
+        status.textContent = `Applied ${found.code} (${found.discountPercent}% off demo order).`;
+        updateBagUI();
+      } else {
+        appState.appliedPromo = null;
+        status.textContent = 'Invalid or inactive promo code. Try UNIVERSE10.';
+        updateBagUI();
+      }
+    }
+
+    function openBagDrawer() {
+      const el = document.getElementById('bag-drawer-backdrop');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      updateBagUI();
+      lucide.createIcons();
+    }
+
+    function closeBagDrawer() {
+      const el = document.getElementById('bag-drawer-backdrop');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleWishlist(id) {
+      if (appState.wishlist.includes(id)) {
+        appState.wishlist = appState.wishlist.filter(x => x !== id);
+        showToast('Removed from wishlist.');
+      } else {
+        appState.wishlist.push(id);
+        showToast('Saved to wishlist.');
+      }
+      const badge = document.getElementById('wishlist-count-badge');
+      badge.textContent = appState.wishlist.length;
+      badge.classList.toggle('hidden', appState.wishlist.length === 0);
+      renderCatalog();
+    }
+
+    function openSearchModal() {
+      openModal('search-modal');
+      setTimeout(() => document.getElementById('predictive-search-input').focus(), 100);
+    }
+
+    function handlePredictiveSearch(query) {
+      const res = document.getElementById('search-results');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        res.innerHTML = `<p class="text-xs uppercase tracking-widest text-ink/50">Start typing to search the demo catalog...</p>`;
+        return;
+      }
+      const matches = appState.products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.format.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        res.innerHTML = `<p class="text-sm text-ink/60">No matching products found for "${query}".</p>`;
+        return;
+      }
+      res.innerHTML = matches.map(p => `
+        <div onclick="closeModal('search-modal'); openPDP('${p.id}')" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-ink/8 hover:border-cobalt cursor-pointer">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover" />
+            <div>
+              <p class="font-display font-bold text-sm">${p.name}</p>
+              <p class="text-xs text-ink/55">${p.category} &middot; ${formatINR(p.price)}</p>
+            </div>
+          </div>
+          <span class="text-xs text-cobalt font-semibold">View</span>
+        </div>
+      `).join('');
+    }
+
+    function openCheckoutModal() {
+      closeBagDrawer();
+      const subtotal = appState.bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = appState.appliedPromo ? Math.round(subtotal * (appState.appliedPromo.discountPercent / 100)) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('checkout-content').innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-tangerine text-porcelain text-[10px] font-display uppercase tracking-widest">Demo Checkout</span>
+            <h3 class="font-display font-bold text-2xl mt-1">Shipping &amp; Preview Order</h3>
+          </div>
+          <button onclick="closeModal('checkout-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-butter/60 text-xs text-ink mb-5 leading-relaxed">
+          <strong>DEMO CHECKOUT NOTICE:</strong> No real payment is processed and no card details are collected. Payment gateway integration is pending for production launch.
+        </div>
+
+        <form onsubmit="completeDemoOrder(event, ${total})" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="chk-name" type="text" required placeholder="Full Name" value="${appState.account.loggedIn ? appState.account.name : ''}" class="px-4 py-3 rounded-xl border border-ink/20 bg-white text-sm" />
+            <input id="chk-email" type="email" required placeholder="Email Address" value="${appState.account.email}" class="px-4 py-3 rounded-xl border border-ink/20 bg-white text-sm" />
+          </div>
+          <input id="chk-address" type="text" required placeholder="Shipping Address & City" class="w-full px-4 py-3 rounded-xl border border-ink/20 bg-white text-sm" />
+          <div class="p-4 rounded-2xl bg-white border border-ink/10 flex items-center justify-between">
+            <span class="text-sm font-medium">Demo Order Total (${appState.bag.reduce((s,i)=>s+i.qty,0)} items)</span>
+            <span class="font-display font-bold text-xl text-cobalt">${formatINR(total)}</span>
+          </div>
+          <button type="submit" class="w-full py-4 rounded-full bg-cobalt text-porcelain font-display font-semibold text-xs uppercase tracking-[0.2em] hover:bg-ink transition-colors">
+            Place Demo Preview Order
+          </button>
+        </form>
+      `;
+      openModal('checkout-modal');
+    }
+
+    function completeDemoOrder(e, total) {
+      e.preventDefault();
+      const orderId = 'O2-' + Math.floor(1000 + Math.random() * 9000);
+      const order = {
+        id: orderId,
+        customer: document.getElementById('chk-name').value.trim(),
+        email: document.getElementById('chk-email').value.trim(),
+        address: document.getElementById('chk-address').value.trim(),
+        items: [...appState.bag],
+        total,
+        status: 'Demo Order Placed',
+        date: new Date().toLocaleDateString('en-IN')
+      };
+      appState.orders.unshift(order);
+      appState.bag = [];
+      appState.appliedPromo = null;
+      updateBagUI();
+
+      document.getElementById('checkout-content').innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-cobalt text-porcelain mx-auto flex items-center justify-center">
+            <i data-lucide="check" class="w-8 h-8"></i>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-butter text-ink text-[10px] font-display uppercase tracking-widest">Demo Confirmation &mdash; No Payment Charged</span>
+          <h3 class="font-display font-bold text-3xl">Thank You, ${order.customer}!</h3>
+          <p class="text-sm text-ink/70">Your preview order ID is <strong class="text-cobalt font-display">${order.id}</strong>. You can track this demo order anytime.</p>
+          <div class="flex flex-wrap justify-center gap-3 pt-4">
+            <button onclick="closeModal('checkout-modal'); openTrackOrderModal('${order.id}')" class="px-6 py-3 rounded-full bg-ink text-porcelain text-xs font-display uppercase tracking-widest hover:bg-cobalt transition-colors">Track Demo Order</button>
+            <button onclick="closeModal('checkout-modal')" class="px-6 py-3 rounded-full border border-ink/20 text-xs font-display uppercase tracking-widest">Continue Exploring</button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function openTrackOrderModal(prefillId = '') {
+      openModal('track-order-modal');
+      if (prefillId) {
+        document.getElementById('track-order-input').value = prefillId;
+        handleTrackOrder({ preventDefault: () => {} });
+      }
+    }
+
+    function handleTrackOrder(e) {
+      e.preventDefault();
+      const id = document.getElementById('track-order-input').value.trim().toUpperCase();
+      const found = appState.orders.find(o => o.id === id);
+      const res = document.getElementById('track-order-result');
+      if (!found) {
+        res.innerHTML = `<p class="text-tangerine text-xs">No demo order found with ID "${id}". Place a demo checkout order first.</p>`;
+        return;
+      }
+      res.innerHTML = `
+        <div class="p-4 rounded-2xl bg-white border border-ink/10 space-y-2">
+          <div class="flex justify-between"><span class="text-xs text-ink/50">Order ID</span><strong class="font-display">${found.id}</strong></div>
+          <div class="flex justify-between"><span class="text-xs text-ink/50">Status</span><span class="px-2.5 py-0.5 rounded-full bg-cobalt/10 text-cobalt text-xs font-semibold">${found.status}</span></div>
+          <div class="flex justify-between"><span class="text-xs text-ink/50">Total</span><strong>${formatINR(found.total)}</strong></div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================
+       15. CUSTOMER ACCOUNT MODAL
+    ========================================================== */
+    function openAccountModal(defaultTab = 'profile') {
+      renderAccountModal(defaultTab);
+      openModal('account-modal');
+    }
+
+    function renderAccountModal(tab = 'profile') {
+      const box = document.getElementById('account-content');
+      const wishItems = appState.products.filter(p => appState.wishlist.includes(p.id));
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-2xl">Customer Account</h3>
+            <p class="text-[11px] text-ink/55">Temporary browser preview state &mdash; Production requires secure backend auth.</p>
+          </div>
+          <button onclick="closeModal('account-modal')" class="p-2 rounded-full hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-ink/10 pb-4">
+          ${['profile', 'orders', 'wishlist'].map(t => `
+            <button onclick="renderAccountModal('${t}')" class="px-4 py-2 rounded-full text-xs font-display uppercase tracking-wider ${tab === t ? 'bg-cobalt text-porcelain' : 'bg-ink/5 text-ink'}">${t}</button>
+          `).join('')}
+        </div>
+
+        ${tab === 'profile' ? `
+          <form onsubmit="saveDemoAccount(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Full Name</label>
+                <input id="acc-name" type="text" required value="${appState.account.name}" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Email</label>
+                <input id="acc-email" type="email" required value="${appState.account.email || 'explorer@example.com'}" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase mb-1">Saved Address</label>
+              <input id="acc-addr" type="text" value="${appState.account.addresses[0]}" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-full bg-ink text-porcelain text-xs font-display uppercase tracking-widest hover:bg-cobalt transition-colors">Save Demo Profile</button>
+          </form>
+        ` : tab === 'orders' ? `
+          <div class="space-y-3">
+            ${!appState.orders.length ? `<p class="text-sm text-ink/60 py-6 text-center">No demo orders placed yet.</p>` : appState.orders.map(o => `
+              <div class="p-4 rounded-2xl bg-white border border-ink/10 flex items-center justify-between">
+                <div>
+                  <p class="font-display font-bold text-sm">${o.id} &middot; ${o.date}</p>
+                  <p class="text-xs text-ink/60">${o.items.length} item(s) &middot; ${o.status}</p>
+                </div>
+                <span class="font-display font-bold">${formatINR(o.total)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${!wishItems.length ? `<p class="text-sm text-ink/60 py-6 text-center col-span-2">Your wishlist is empty.</p>` : wishItems.map(p => `
+              <div class="p-3 rounded-2xl bg-white border border-ink/10 flex items-center gap-3">
+                <img src="${p.image}" class="w-14 h-14 rounded-xl object-cover" />
+                <div class="flex-1 min-w-0">
+                  <p class="font-display font-bold text-xs truncate">${p.name}</p>
+                  <p class="text-xs text-ink/60">${formatINR(p.price)}</p>
+                  <button onclick="addToBag('${p.id}')" class="text-[11px] text-cobalt font-semibold mt-1">Move to Bag</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+      lucide.createIcons();
+    }
+
+    function saveDemoAccount(e) {
+      e.preventDefault();
+      appState.account.loggedIn = true;
+      appState.account.name = document.getElementById('acc-name').value.trim();
+      appState.account.email = document.getElementById('acc-email').value.trim();
+      appState.account.addresses[0] = document.getElementById('acc-addr').value.trim();
+      showToast('Demo profile updated in browser memory.');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed to O2 Organics demo preview newsletter.');
+    }
+
+    /* ==========================================================
+       16. SEPARATE HIDDEN ADMIN DASHBOARD (#admin or Ctrl+Shift+A)
+    ========================================================== */
+    function openAdminDashboard() {
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderAdminTab('overview');
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    function renderAdminTab(tab) {
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = active
+          ? 'admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-forest text-white border border-gold/40 shrink-0'
+          : 'admin-nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-mint/80 hover:bg-forest/70 shrink-0';
+      });
+
+      const view = document.getElementById('admin-main-view');
+
+      if (tab === 'overview') {
+        const rev = appState.orders.reduce((s, o) => s + o.total, 0);
+        view.innerHTML = `
+          <h1 class="font-display font-bold text-3xl text-emerald mb-2">Dashboard Overview</h1>
+          <p class="text-xs text-charcoal/65 mb-8">Demo state in browser memory. Connect a real backend &amp; auth service for production.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-sage/50 shadow-sm"><p class="text-xs text-charcoal/60">Demo Products</p><p class="font-display font-bold text-3xl text-emerald mt-1">${appState.products.length}</p></div>
+            <div class="p-5 rounded-2xl bg-white border border-sage/50 shadow-sm"><p class="text-xs text-charcoal/60">Demo Orders</p><p class="font-display font-bold text-3xl text-emerald mt-1">${appState.orders.length}</p></div>
+            <div class="p-5 rounded-2xl bg-white border border-sage/50 shadow-sm"><p class="text-xs text-charcoal/60">Demo Revenue</p><p class="font-display font-bold text-3xl mt-1 text-gold">${formatINR(rev)}</p></div>
+            <div class="p-5 rounded-2xl bg-white border border-sage/50 shadow-sm"><p class="text-xs text-charcoal/60">Pending Reviews</p><p class="font-display font-bold text-3xl mt-1 text-forest">${appState.reviews.filter(r => r.status === 'pending').length}</p></div>
+          </div>
+        `;
+      } else if (tab === 'products') {
+        view.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <h1 class="font-display font-bold text-2xl text-emerald">Product Management</h1>
+            <button onclick="adminAddDemoProduct()" class="px-4 py-2 rounded-xl bg-emerald text-white hover:bg-forest text-xs font-display uppercase tracking-wider">+ Add Demo Product</button>
+          </div>
+          <div class="space-y-3">
+            ${appState.products.map(p => `
+              <div class="p-4 rounded-2xl bg-white border border-sage/50 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover" />
+                  <div>
+                    <p class="font-semibold text-sm text-charcoal">${p.name}</p>
+                    <p class="text-xs text-charcoal/60">${p.category} &middot; ${formatINR(p.price)} &middot; Stock: ${p.stock}</p>
+                  </div>
+                </div>
+                <button onclick="adminDeleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-gold/20 text-charcoal text-xs hover:bg-emerald hover:text-white transition-colors">Delete</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'orders') {
+        view.innerHTML = `
+          <h1 class="font-display font-bold text-2xl text-emerald mb-6">Order Management (Demo)</h1>
+          ${!appState.orders.length ? `<p class="text-sm text-charcoal/60">No demo orders placed yet.</p>` : `
+            <div class="space-y-3">
+              ${appState.orders.map(o => `
+                <div class="p-4 rounded-2xl bg-white border border-sage/50 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p class="font-display font-bold text-emerald">${o.id} &mdash; ${o.customer}</p>
+                    <p class="text-xs text-charcoal/60">${o.items.length} items &middot; ${formatINR(o.total)} &middot; ${o.date}</p>
+                  </div>
+                  <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" class="bg-mint border border-sage rounded-xl px-3 py-2 text-xs text-charcoal">
+                    ${['Demo Order Placed', 'Packed (Demo)', 'Shipped (Demo)', 'Delivered (Demo)'].map(st => `<option ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      } else if (tab === 'reviews') {
+        view.innerHTML = `
+          <h1 class="font-display font-bold text-2xl text-emerald mb-6">Review Moderation Queue</h1>
+          ${!appState.reviews.length ? `<p class="text-sm text-charcoal/60">No preview reviews submitted yet.</p>` : `
+            <div class="space-y-3">
+              ${appState.reviews.map(r => `
+                <div class="p-4 rounded-2xl bg-white border border-sage/50 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                  <div class="max-w-xl">
+                    <p class="text-xs text-gold font-semibold">${'★'.repeat(r.rating)} &middot; ${r.productName} &middot; Status: ${r.status}</p>
+                    <p class="text-sm text-charcoal mt-1">"${r.text}" &mdash; ${r.name}</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="adminModerateReview('${r.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald text-white text-xs hover:bg-forest">Approve</button>
+                    <button onclick="adminModerateReview('${r.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-sage/40 text-charcoal text-xs hover:bg-gold hover:text-white">Reject</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      } else if (tab === 'discounts') {
+        view.innerHTML = `
+          <h1 class="font-display font-bold text-2xl text-emerald mb-6">Discount Codes</h1>
+          <div class="space-y-3">
+            ${appState.promoCodes.map(c => `
+              <div class="p-4 rounded-2xl bg-white border border-sage/50 shadow-sm flex items-center justify-between">
+                <div><p class="font-display font-bold text-emerald">${c.code}</p><p class="text-xs text-charcoal/60">${c.discountPercent}% Off</p></div>
+                <button onclick="c.active = !c.active; renderAdminTab('discounts')" class="px-3 py-1.5 rounded-lg text-xs ${c.active ? 'bg-emerald text-white' : 'bg-sage/40 text-charcoal'}">${c.active ? 'Active' : 'Disabled'}</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        view.innerHTML = `
+          <h1 class="font-display font-bold text-2xl text-emerald capitalize mb-3">${tab}</h1>
+          <p class="text-sm text-charcoal/70 max-w-xl leading-relaxed">
+            This module is architected for production backend integration (database, inventory sync, CMS, and secure role-based authentication). Currently running in isolated browser preview state.
+          </p>
+        `;
+      }
+    }
+
+    function adminAddDemoProduct() {
+      const id = 'o2-custom-' + Date.now();
+      appState.products.unshift({
+        id,
+        name: 'New Demo Essential #' + (appState.products.length + 1),
+        category: 'Skincare',
+        format: 'Oil/Serum',
+        focus: ['Hydration'],
+        price: 1890,
+        originalPrice: 2200,
+        stock: 25,
+        badge: 'DEMO PLACEHOLDER',
+        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85',
+        description: 'Added live from the Admin Dashboard preview.',
+        size: '50 ml'
+      });
+      renderCatalog();
+      renderAdminTab('products');
+      showToast('Added new demo product to live storefront.');
+    }
+
+    function adminDeleteProduct(id) {
+      appState.products = appState.products.filter(p => p.id !== id);
+      renderCatalog();
+      renderAdminTab('products');
+      showToast('Removed product from storefront.');
+    }
+
+    function adminUpdateOrderStatus(id, status) {
+      const o = appState.orders.find(x => x.id === id);
+      if (o) o.status = status;
+      showToast(`Order ${id} updated to ${status}.`);
+    }
+
+    function adminModerateReview(id, status) {
+      const r = appState.reviews.find(x => x.id === id);
+      if (r) r.status = status;
+      renderReviews();
+      renderAdminTab('reviews');
+      showToast(`Review marked as ${status}.`);
+    }
+
+    // Hidden Admin Access Listeners (#admin or Ctrl+Shift+A / Cmd+Shift+A)
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') openAdminDashboard();
+    });
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminDashboard();
+      }
+    });
+
+    /* ==========================================================
+       INITIALIZE APPLICATION
+    ========================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initWelcomeExperience();
+      initNavigation();
+      renderCatalog();
+      renderBeautyFinder();
+      renderIngredients();
+      renderRitualBuilder();
+      renderJournal();
+      renderGifts();
+      renderReviews();
+      updateBagUI();
+      initMotion();
+
+      if (window.location.hash === '#admin') {
+        openAdminDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
